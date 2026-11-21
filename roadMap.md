@@ -156,7 +156,6 @@
 - **`<iframe>` Etiketi**: Tanım. `src`, `width`, `height`, `sandbox`, `allow`, `loading`. Güvenlik. Örnek.
   - **YouTube / Harita Gömme**: Tanım. Örnek.
   - **`sandbox` Attribute**: Güvenlik Kısıtlamaları. Tanım. Örnek.
-- **`<embed>` ve `<object>`**: Harici İçerik Gömme. Tanım. Farkları. Örnek.
  
 ---
  
@@ -177,9 +176,8 @@
   - **Stylesheet Bağlama**: `rel="stylesheet"`. Tanım. Örnek.
   - **Preload ve Prefetch**: `rel="preload"`, `rel="prefetch"`, `rel="preconnect"`. Performans. Tanım. Örnek.
   - **Canonical URL**: `rel="canonical"`. SEO. Tanım. Örnek.
-- **`<script>` Etiketi**: `src`, `defer`, `async`, `type="module"`. Tanım. Farkları. Tablo Halinde. Örnek.
+- **`<script>` Etiketi**: `src`, `defer`, `async`. Tanım. Farkları. Tablo Halinde. Örnek.
 - **`<noscript>` Etiketi**: JS Desteği Olmayan Tarayıcılar. Tanım. Örnek.
-- **Yapısal Veri (Structured Data)**: JSON-LD. Schema.org. Tanım. Örnek.
  
 ---
  
@@ -194,29 +192,6 @@
 - **Renk Kontrastı ve Metin Boyutu**: WCAG Standartları. Tanım. Araçlar.
 - **Alt Metinleri ve Görsel Erişilebilirlik**: `alt` Attribute Kuralları. Dekoratif Görseller. Tanım. Örnek.
 - **Form Erişilebilirliği**: `<label>`. `aria-required`. Hata Mesajları. Tanım. Örnek.
- 
----
- 
-### HTML : Canvas
-- **`<canvas>` Nedir?**: Tanım. SVG ile Farkı. Kullanım Senaryoları.
-- **Canvas Oluşturma**: `<canvas>` Etiketi. `width`, `height`. `getContext('2d')`. Tanım. Örnek.
-- **Temel Çizim İşlemleri**
-  - **Dikdörtgen**: `fillRect()`, `strokeRect()`, `clearRect()`. Tanım. Örnek.
-  - **Çizgi (Path)**: `beginPath()`, `moveTo()`, `lineTo()`, `closePath()`, `stroke()`, `fill()`. Tanım. Örnek.
-  - **Daire ve Yay**: `arc()`, `arcTo()`. Tanım. Parametreler. Örnek.
-  - **Eğri**: `quadraticCurveTo()`, `bezierCurveTo()`. Tanım. Örnek.
-- **Stil ve Renkler**
-  - **`fillStyle` ve `strokeStyle`**: Renk, Gradient, Pattern. Tanım. Örnek.
-  - **`lineWidth`, `lineCap`, `lineJoin`**: Çizgi Stilleri. Tanım. Örnek.
-  - **Gradient**: `createLinearGradient()`, `createRadialGradient()`. Tanım. Örnek.
-  - **Pattern**: `createPattern()`. Tanım. Örnek.
-  - **Gölge**: `shadowColor`, `shadowBlur`, `shadowOffsetX`, `shadowOffsetY`. Tanım. Örnek.
-- **Metin Çizme**: `fillText()`, `strokeText()`, `font`, `textAlign`, `textBaseline`. Tanım. Örnek.
-- **Görsel Çizme**: `drawImage()`. Kaynak Kırpma. Boyutlandırma. Tanım. Örnek.
-- **Dönüşümler (Transformations)**: `translate()`, `rotate()`, `scale()`, `transform()`, `setTransform()`. Tanım. Örnek.
-- **Durumu Kaydetme ve Geri Yükleme**: `save()`, `restore()`. Tanım. Örnek.
-- **Piksel Manipülasyonu**: `getImageData()`, `putImageData()`, `createImageData()`. Tanım. Örnek.
-- **Canvas Animasyonu**: `requestAnimationFrame()`. Tanım. Oyun Döngüsü. Örnek.
  
 ---
  
@@ -238,26 +213,6 @@
 - **SVG Gradient ve Filtre**: `<linearGradient>`, `<radialGradient>`, `<filter>`. Tanım. Örnek.
 - **SVG Animasyonları**: `<animate>`, `<animateTransform>`. Tanım. CSS ile Animasyon. Örnek.
 - **SVG'yi Sayfalara Dahil Etme**: Inline, `<img>`, `<object>`, CSS `background-image`. Farkları. Tablo Halinde.
- 
----
- 
-### HTML : Web API'leri (HTML5)
-- **Web Storage**
-  - **localStorage**: Tanım. `setItem()`, `getItem()`, `removeItem()`, `clear()`. Kalıcı Depolama. Örnek.
-  - **sessionStorage**: Tanım. localStorage ile Farkı. Oturum Bazlı. Örnek.
-  - **Storage Event**: Tanım. Sekmeler Arası İletişim. Örnek.
-- **Geolocation API**: `navigator.geolocation`. `getCurrentPosition()`. `watchPosition()`. Tanım. Örnek.
-- **Drag and Drop API**: `draggable` Attribute. `dragstart`, `dragover`, `drop` Olayları. `dataTransfer`. Tanım. Örnek.
-- **History API**: `history.pushState()`, `history.replaceState()`, `popstate` Olayı. SPA Navigasyonu. Tanım. Örnek.
-- **Clipboard API**: `navigator.clipboard.writeText()`, `navigator.clipboard.readText()`. Tanım. Örnek.
-- **Fullscreen API**: `requestFullscreen()`, `exitFullscreen()`. Tanım. Örnek.
-- **Notification API**: `Notification.requestPermission()`, `new Notification()`. Tanım. Örnek.
-- **Web Workers**: Tanım. Arka Plan İşlemleri. `new Worker()`. `postMessage()`. `onmessage`. Örnek.
-  - **Dedicated Worker**: Tanım. Örnek.
-  - **Shared Worker**: Tanım. Birden Fazla Sekme. Örnek.
-- **Intersection Observer API**: Tanım. Lazy Loading. Scroll Animasyonları. `threshold`, `rootMargin`. Örnek.
-- **MutationObserver**: DOM Değişikliklerini İzleme. Tanım. Örnek.
-- **Performance API**: `performance.now()`, `performance.mark()`, `performance.measure()`. Tanım. Örnek.
  
 ---
 
@@ -1040,6 +995,49 @@
   - **`requestAnimationFrame()`**: Animasyon Performansı. `setTimeout` ile Farkı. Tanım. Örnek.
   - **Performance API**: `performance.now()`, `performance.mark()`, `performance.measure()`. Tanım. Örnek.
  
+---
+ 
+### JavaScript : Web API'leri (HTML5)
+- **Web Storage**
+  - **localStorage**: Tanım. `setItem()`, `getItem()`, `removeItem()`, `clear()`. Kalıcı Depolama. Örnek.
+  - **sessionStorage**: Tanım. localStorage ile Farkı. Oturum Bazlı. Örnek.
+  - **Storage Event**: Tanım. Sekmeler Arası İletişim. Örnek.
+- **Geolocation API**: `navigator.geolocation`. `getCurrentPosition()`. `watchPosition()`. Tanım. Örnek.
+- **Drag and Drop API**: `draggable` Attribute. `dragstart`, `dragover`, `drop` Olayları. `dataTransfer`. Tanım. Örnek.
+- **History API**: `history.pushState()`, `history.replaceState()`, `popstate` Olayı. SPA Navigasyonu. Tanım. Örnek.
+- **Clipboard API**: `navigator.clipboard.writeText()`, `navigator.clipboard.readText()`. Tanım. Örnek.
+- **Fullscreen API**: `requestFullscreen()`, `exitFullscreen()`. Tanım. Örnek.
+- **Notification API**: `Notification.requestPermission()`, `new Notification()`. Tanım. Örnek.
+- **Web Workers**: Tanım. Arka Plan İşlemleri. `new Worker()`. `postMessage()`. `onmessage`. Örnek.
+  - **Dedicated Worker**: Tanım. Örnek.
+  - **Shared Worker**: Tanım. Birden Fazla Sekme. Örnek.
+- **Intersection Observer API**: Tanım. Lazy Loading. Scroll Animasyonları. `threshold`, `rootMargin`. Örnek.
+- **MutationObserver**: DOM Değişikliklerini İzleme. Tanım. Örnek.
+- **Performance API**: `performance.now()`, `performance.mark()`, `performance.measure()`. Tanım. Örnek.
+
+---
+ 
+### JavaScript : Canvas
+- **`<canvas>` Nedir?**: Tanım. SVG ile Farkı. Kullanım Senaryoları.
+- **Canvas Oluşturma**: `<canvas>` Etiketi. `width`, `height`. `getContext('2d')`. Tanım. Örnek.
+- **Temel Çizim İşlemleri**
+  - **Dikdörtgen**: `fillRect()`, `strokeRect()`, `clearRect()`. Tanım. Örnek.
+  - **Çizgi (Path)**: `beginPath()`, `moveTo()`, `lineTo()`, `closePath()`, `stroke()`, `fill()`. Tanım. Örnek.
+  - **Daire ve Yay**: `arc()`, `arcTo()`. Tanım. Parametreler. Örnek.
+  - **Eğri**: `quadraticCurveTo()`, `bezierCurveTo()`. Tanım. Örnek.
+- **Stil ve Renkler**
+  - **`fillStyle` ve `strokeStyle`**: Renk, Gradient, Pattern. Tanım. Örnek.
+  - **`lineWidth`, `lineCap`, `lineJoin`**: Çizgi Stilleri. Tanım. Örnek.
+  - **Gradient**: `createLinearGradient()`, `createRadialGradient()`. Tanım. Örnek.
+  - **Pattern**: `createPattern()`. Tanım. Örnek.
+  - **Gölge**: `shadowColor`, `shadowBlur`, `shadowOffsetX`, `shadowOffsetY`. Tanım. Örnek.
+- **Metin Çizme**: `fillText()`, `strokeText()`, `font`, `textAlign`, `textBaseline`. Tanım. Örnek.
+- **Görsel Çizme**: `drawImage()`. Kaynak Kırpma. Boyutlandırma. Tanım. Örnek.
+- **Dönüşümler (Transformations)**: `translate()`, `rotate()`, `scale()`, `transform()`, `setTransform()`. Tanım. Örnek.
+- **Durumu Kaydetme ve Geri Yükleme**: `save()`, `restore()`. Tanım. Örnek.
+- **Piksel Manipülasyonu**: `getImageData()`, `putImageData()`, `createImageData()`. Tanım. Örnek.
+- **Canvas Animasyonu**: `requestAnimationFrame()`. Tanım. Oyun Döngüsü. Örnek.
+
 ---
  
 ### JavaScript : Güvenlik

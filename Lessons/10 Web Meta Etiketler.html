@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data's Book on Web</title>
+
+    <link rel="icon" type="image/x-icon" href="../Sources/favicon.svg">
+
+    <script src="../Sources/JS/setBackgroundMedia.js"></script>
+
+    <link rel="stylesheet" href="../Sources/JS/hljs/atom-one-dark-reasonable.css">
+    <script src="../Sources/JS/hljs/highlight.min.js"></script>
+    <script>
+        window.onload = function() {
+            hljs.highlightAll();
+        };
+    </script>
+
+    <link rel="stylesheet" href="../Sources/CSS/main.css">
+</head>
+<body>
+    <h1>Meta Etiketleri</h1>
+
+    <div style="height: 100px;"></div>
+    
+    <div id="mainDiv">
+        <h2>Meta Etiketleri Nedir?</h2>
+        <pre id="preh2">Türkçesiyle önveri etiketleri, kullanıcıdan çok tarayıcı ilgilendiren bir çok bilgi vermemizi sağlayan kavramdır. Örnek olarak bir ses dosyasnın kim tarafından basıldığı bilgisi kullanıcıdan gözükmez. Ama gerekli araçlarla yazılımcılar bunu görebilir ve ona ögre ilemler yapabilirler.</pre>
+
+        <h2>Head Etiketi</h2>
+        <pre id="preh2"><code>&lt;head>&lt;/head></code> etiketi, Web sayfamızla ilgili bütün önverilerin bu kısma yazıldığını daha önceki sayfalarda bahsetmiştik. Şimdi ise bu önverilerin ne olduğunu ve işlevlerini öğrenelim.</pre>
+
+        <h2>Meta Etiketi</h2>
+        <pre id="preh2"><code>&lt;meta>&lt;/meta></code> etiketi, bir çok önverinin tanımlandığı etikettir.</pre>
+
+        <h3>Karaket Seti</h3>
+        <pre id="preh3">Karakter seti, Web sayfanın içeriğinde harf karakterlerin hangi sisteme göre okunacağını belirten bir önveri türüdür. Genel olarak kullanılan, güzel Türkçe'mizinde bulunduğu "UTF-8" karakter seti kullanılır.</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;meta charset="UTF-8"> &lt;!-- charset özelliğin içerisinde belirtilir --></code></pre>
+
+        <h3>Görüntüleme Önverileri</h3>
+        <pre id="preh3">Görüntüleme önveri türü, Web sayfasının içerisinde etiketlerin hangi direktiflere uygun olarak boyutlandırılıcaklarını belirtir. Neredeyse tüm Web sayfalarında görüntüleme önverisi olarak "width=device-width, initial-scale=1.0" ifade kullanılır. Bu ifadenin anlamı ise "Genişlik özelliğini cihazın ekran genişliğine ayarlar. Ayrıca boyutlandırma çarpanı 1 olsun" şeklindedir.</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+&lt;!-- name özelliği "viewport" olarak belirtilir -->
+&lt;!-- içeriği content özelliğine yazılır --></code></pre>
+
+        <h3>Sayfa Açıklaması</h3>
+        <pre id="preh3">Sayfa açıklaması, bu sayfanın arama motorlarında aratıldığında gözükücek olan yazısıdır. Genelde sayfa içeriği ile örtüşen özetler yazılır.</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;meta name="description" content="Bu sayfa Data's Book on Web için yazılmıştır.">
+&lt;!-- name özelliği "description" olarak belirtilir -->
+&lt;!-- içeriği content özelliğine yazılır --></code></pre>
+
+        <h3>Anahtar Kelimeler</h3>
+        <pre id="preh3">Eskiden Web sayfalarında anahtar kelimelerde kullanılırdı. Arama motorları anahtar kelimelere göre sayfaları önünüze getirirdi. Fakat günümüzde teknolojinin gelişmesiyle, bu özelliğin bazı süistimal eden siteler ve arama motorların para hırsları sebebiyle kaldırıldı. Birinci neden; O zamanınki teknolojiler Web sayfalarının içeriğine bakıp "Evet bu doğru site" diyerek önünüze getirtememesidir. İkinci neden; Bu özelliği süistimal eden sitelerdi. Düşünün, bir kek yapımı tarifini internette arıyorsunuz. Siteyi buldunuz ve bir an da BAM! Kumar veya +18 siteler karşınıza çıkıyordu.... Üçüncü ve son neden ise para. O zamanın dev arama motorları bu işi uğraştan çıkartıp bir işe dönüştürmeye başlamışlardı. Haliyle insanların istediklerini veren siteler yerine kendilerine para verilen sitelerin öne çıkmalarını istiyorlardı. Çıksın ki para veren şirketin sitesi, doğru bilgi veren siteyi engellesin. Engellesin ki para doğru insanlar yerine dev şirketlere gitsin. Dolayısıylas bu özellik etiket olarak var olsada arama motorlardı pek ilgilenmemektedir.</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;meta name="keywords" content="Data's Book on Web, Web, HTML, html, doc, education, edu">
+&lt;!-- name özelliği "keywords" olarak belirtilir -->
+&lt;!-- içeriği content özelliğine yazılır --></code></pre>
+
+        <h3>Yazar Önverisi</h3>
+        <pre id="preh3">Bu bilgi, bu sayfanın kim tarafından yazıldığı bilgisini içerir.</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;meta name="author" content="Data Delete">
+&lt;!-- name özelliği "author" olarak belirtilir -->
+&lt;!-- içeriği content özelliğine yazılır --></code></pre>
+
+        <h3>Arama Motorlarına Erişim Önverisi</h3>
+        <pre id="preh3">Bu bilgi, arama motorlarının sayfamızı insanlara gösterip gösteremeyeceğini belirtir.</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;meta name="robots" content="index">
+&lt;!-- name özelliği "robots" olarak belirtilir -->
+&lt;!-- içeriği content özelliğine yazılır. "noindex" değeri ise arama motorlarının gösteremeceğini belirtir -->/code></pre>
+
+        <h2>Open Graph</h2>
+        <pre id="preh2">Open Graph, Web sayfalarımızın bir sosyal medya platformunda görüntülendiğinde hangi bilgileri içeriğiceğini belirtir. Aşağıda bir Open Graph örneği bulunmaktadır.</pre>
+
+        <pre id="codeh2"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    &lt;meta name="og:title" content="Data's Book on Web"> &lt;!-- Başlık -->
+    &lt;meta name="og:description" content="HTML, CSS ve JavaScript ile ilgili bir dökümantasyon"> &lt;!-- Açıklama -->
+    &lt;meta name="og:image" content="./dosya/yolu.png"> &lt;!-- Fotoğrafı -->
+    &lt;meta name="og:url" content="https://data35delete.github.io/Data-s-Book-on-Web/Lessons/10 Web Meta Etiketler.html"> &lt;!-- Geçerli URL'si -->
+    
+
+    &lt;title>Document&lt;/title>
+&lt;/head>
+&lt;body>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <h3>Twitter Card</h3>
+        <pre id="preh3">Twitter veya X için de özel olarak bazı Open Graph bileşenleri eklenmiştir;</pre>
+    
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    &lt;meta name="og:title" content="Data's Book on Web"> &lt;!-- Başlık -->
+    &lt;meta name="og:description" content="HTML, CSS ve JavaScript ile ilgili bir dökümantasyon"> &lt;!-- Açıklama -->
+    &lt;meta name="og:image" content="./dosya/yolu.png"> &lt;!-- Fotoğrafı -->
+    &lt;meta name="og:url" content="https://data35delete.github.io/Data-s-Book-on-Web/Lessons/10 Web Meta Etiketler.html"> &lt;!-- Geçerli URL'si -->
+
+    &lt;meta name="twitter:title" content="Data's Book on Web"> &lt;!-- Başlığı -->
+    &lt;meta name="twitter:description" content="HTML, CSS ve JavaScript ile ilgili bir dökümantasyon"> &lt;!-- Açıklama -->
+    &lt;meta name="twitter:card" content="./dosya/yolu.png"> &lt;!-- Kart fotoğrafı -->
+    &lt;meta name="twitter:image" content="./dosya/yolu.png"> &lt;!-- Fotoğrafı -->
+
+    &lt;title>Document&lt;/title>
+&lt;/head>
+&lt;body>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <h2>Link Etiketi</h2>
+        <pre id="preh2"><code class="language-html">&lt;link>&lt;/link></code> etiketi, genel olarak Web sayafasının dış kaynaklarla olan bağlantısını sağlar. Örnek örnek olarak Web sayfasının dışındaki bir JavaScript dosyasını Web sayfasına dahil etmek gibi...</pre>
+
+        <h3>Web Sayfası İkonu</h3>
+        <pre id="preh3">İlla görümüşsünüzdür... Web sayfalarının isim kısımlarında küçük bir ikon vardır. İşte onu <code class="language-html">&lt;link>&lt;/link></code> etiketi ile var oluyor. Web sayfamıza ikon eklemek için;</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;link rel="icon" href="ikon/yolu/icon.ico" type="image/x-icon"> &lt;!-- Şeklinde tanımlanır -->
+&lt;!-- rel özelliği hangi önveriye ait olduğunu -->
+&lt;!-- href özelliği ikonun dosya yolunu -->
+&lt;!-- type özelliği, ikonun fotoğraf dosyası türünü belirtir --></code></pre>
+
+        <h3>Harici CSS Dosyası Bağlama</h3>
+        <pre id="preh3">Daha görmedik ama CSS dosyasının nasıl başka bir dosyadan aktarıldığını görelim;</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;link rel="stylesheet" href="CSS/dosya/yolu/index.css"> &lt;!-- Şeklinde tanımlanır -->
+&lt;!-- rel özelliği hangi önveriye ait olduğunu -->
+&lt;!-- href özelliği CSS dosyasının yolunu --></code></pre>
+
+        <h3>Yüklenme Sırası</h3>
+        <pre id="preh3">Yüklenme sırası, hangi dosyaların hangi yüklenme zamanında gönderilceğini belirtir. "prefetch" ve "preconnect" vardır. "prefetch", bağlantı kurulduktan sonra daha HTML sayfaları gelmeden direkt olarak tanımlı dosyayı karşı tarafa gönderir. "preconnect" ise bağlanmayı beklemeden ayrı bir kendisine özel bağlantı açar ve tanımlı dosyaları ana bağlantı sürecinden önce karşı tarafa iletir.</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;link rel="preconnect" href="CSS/dosya/yolu/index.css" as="style"> &lt;!-- Şeklinde tanımlanır -->
+&lt;!-- rel özelliğinde harici bağlantı açarak karşı tarfa gönder dedik. -->
+&lt;!-- href özelliği ile dosyanın yolunu belirttik -->
+&lt;!-- as özelliği ise dosyanın ne tür olduğunu belirttik --></code></pre>
+
+        <h2>JavaScript</h2>
+        <pre id="preh2">Daha görmedik ama JavaScript için olan kodlarıda görelim;</pre>
+
+        <pre id="codeh3"><span>ornek.html</span><code class="language-html">&lt;script src="js/dosya/yolu/index.js">&lt;/script> &lt;!-- Şeklinde bağlanır --></code></pre>
+
+        <h3>Özellikleri</h3>
+        <pre id="preh3">Özellikleri aşağıda verilmiştir;</pre>
+
+        <pre id="preh3"><code>defer</code> özelliği, sayfa yüklenmeden karşı tarafa aktarılır ve sayfa yüklendiği an çalıştırılır.</pre>
+        <pre id="preh3"><code>async</code> özelliği, sayfa yüklenmeden karşı tarafa aktarılır ve anında çalıştırılır.</pre>
+
+        <h2>Noscript Etiketi</h2>
+        <pre id="preh2">Bu etiket ise JavaScript özelliğinin bulunmadığı veya kapalı olan durumlarda okunur.</pre>
+
+        <pre id="codeh2"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+&lt;/head>
+&lt;body>
+    &lt;noscript>Bu kısım eğer tarayıcıda JavaScript özelliği ya yok ya da kapalı ise işlenen kısımdır.&lt;/noscript>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <h2>Kaynakça</h2>
+        <ul>
+            <li><a href="https://medium.com/@muhammederdinc/open-graph-protokol%C3%BC-nedir-2c61f1454526">https://medium.com/@muhammederdinc/open-graph-protokol%C3%BC-nedir-2c61f1454526</a></li>
+            <li><a href="https://codeblanks.com/tr/kurslar/html/twitter-card">https://codeblanks.com/tr/kurslar/html/twitter-card</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/prefetch">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/prefetch</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preconnect">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preconnect</a></li>
+            <li><a href="https://www.w3schools.com/tags/att_script_defer.asp">https://www.w3schools.com/tags/att_script_defer.asp</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/noscript">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/noscript</a></li>
+        </ul>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+    <footer style="position: fixed; left: 0; bottom: 0; width: 100%; background: transparent; text-align: center; padding: 10px 0; z-index: 100;">
+        <div>
+            <a href="./9 Web Medya Etiketleri.html" style="margin-right: 20px; cursor:pointer;">
+                &larr; Önceki
+            </a>
+            <a href="" style="cursor:pointer;">
+                Sonraki &rarr;
+            </a>
+        </div>
+        <div>
+            <p>&copy; 2026 Data's Book</p>
+        </div>
+
+        <div style="position: absolute; right: 20px; bottom: 20px;">
+            <a href="./1 Web İçindekiler.html" style="text-decoration: none;">
+                İçindekiler
+            </a>
+        </div>
+    </footer>
+</body>
+</html>
+
+<!-- Muhammet Enes nam-ı diğer Data Delete tarafından sevgi ile yapıldı <3 -->
