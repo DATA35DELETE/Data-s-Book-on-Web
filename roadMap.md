@@ -197,7 +197,6 @@
  
 ### HTML : SVG
 - **SVG Nedir?**: Scalable Vector Graphics. Tanım. Canvas ile Farkı. Kullanım Senaryoları.
-- **Inline SVG**: `<svg>` Etiketi. `viewBox`, `width`, `height`, `xmlns`. Tanım. Örnek.
 - **Temel Şekiller**
   - **`<rect>`**: Dikdörtgen. `x`, `y`, `width`, `height`, `rx`, `ry`. Tanım. Örnek.
   - **`<circle>`**: Daire. `cx`, `cy`, `r`. Tanım. Örnek.
@@ -213,6 +212,7 @@
 - **SVG Gradient ve Filtre**: `<linearGradient>`, `<radialGradient>`, `<filter>`. Tanım. Örnek.
 - **SVG Animasyonları**: `<animate>`, `<animateTransform>`. Tanım. CSS ile Animasyon. Örnek.
 - **SVG'yi Sayfalara Dahil Etme**: Inline, `<img>`, `<object>`, CSS `background-image`. Farkları. Tablo Halinde.
+- **Inline SVG**: `<svg>` Etiketi. `viewBox`, `width`, `height`, `xmlns`. Tanım. Örnek.
  
 ---
 
@@ -226,7 +226,6 @@
   - **Inline CSS**: `style` Attribute. Tanım. Neden Tercih Edilmemeli? Örnek.
   - **Internal CSS**: `<style>` Etiketi. Tanım. Örnek.
   - **External CSS**: `<link rel="stylesheet">`. Tanım. Neden En İyi Yöntem? Örnek.
-  - **`@import` Kuralı**: Tanım. `<link>` ile Farkı. Performans. Örnek.
 - **CSS Sözdizimi (Syntax)**: Seçici. Özellik. Değer. Bildirim Bloğu. Tanım. Örnek.
 - **CSS Yorumları**: `/* */`. Tanım. Örnek.
 - **Cascading (Basamaklama)**: Tanım. Kuralların Çakışması. Öncelik Sırası.

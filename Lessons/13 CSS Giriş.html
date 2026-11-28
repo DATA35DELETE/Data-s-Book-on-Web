@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data's Book on Web</title>
+
+    <link rel="icon" type="image/x-icon" href="../Sources/favicon.svg">
+
+    <script src="../Sources/JS/setBackgroundMedia.js"></script>
+
+    <link rel="stylesheet" href="../Sources/JS/hljs/atom-one-dark-reasonable.css">
+    <script src="../Sources/JS/hljs/highlight.min.js"></script>
+    <script>
+        window.onload = function() {
+            hljs.highlightAll();
+        };
+    </script>
+
+    <link rel="stylesheet" href="../Sources/CSS/main.css">
+</head>
+<body>
+    <h1>Giriş</h1>
+
+    <div style="height: 100px;"></div>
+    
+    <div id="mainDiv">
+        <h2>CSS Nedir?</h2>
+        <pre id="preh2">CSS veya Cascading Style Sheets(Basamaklı Stil Sayfaları), HTML'deki etiketilerin grafiksel olarak düzenlememizi sağlayan bir formattır. Yani en baştaki metaforumuza göre binanın dış boyasına tekabul gelmektedir.</pre>
+
+        <h3>Kısa Tarihçesi</h3>
+        <pre id="preh3">CSS, 1994'de Håkon Wium Lie tarafından W3C'e önerildi. Değerlendirmelerin ardından HTML ve benzeri formatlar için genel bir stil formatı olan Håkon Wium Lie'nin önerdiği CSS oldu. Bu durum 1996'da gerçekleştir. Böylelikle HTML sayfalarında stillendirme özelliği gelmiş oldu... Şimdi ise çıkan CSS sürümlerine bakalım;</pre>
+
+        <ul id="listh3">
+            <li>1996 CSS 1; CSS'in temellerini attığı ilk sürümdür. Yazılar, boşluklar, renkler gibi bir çok özelliğiyle beraber gelmiştir.</li>
+            <li>1998 CSS 2; CSS'in daha çok geliştiren bir sürümdür. Gölgeler, metin yönleri, Z-Index gibi bir çok yeni özelliği katmıştır.</li>
+            <li>2011 CSS 2.1; CSS 2. sürümündeki hataları, uyumsuz özellikleri gideren bir sürümdür.</li>
+            <li>2018 CSS3; Günümüzdeki CSS sürümüdür. Son olarak modern bir hal almıştır.</li>
+        </ul>
+
+        <h2>CSS Dosyasını Dahil Etme</h2>
+        <pre id="preh2">CSS dosyalarını HTML sayfasına dahil etmek için üç adet yöntem bulunur.</pre>
+
+        <h3>Satır İçi</h3>
+        <pre id="preh3">Direkt olarak etiketlerin bir özelliği gibi tanımlanır. Örnek;</pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+&lt;/head>
+&lt;body>
+    &lt;h1 style="color: red;">Satır İçi CSS&lt;/h1> &lt;!-- style özelliği ile mümkün olur -->
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/13 CSS Giriş.html/1.png" alt="13.1" width="100%">
+        </div>
+
+        <pre id="preh3">Bu kullanım genellikle önerilmez. Çünkü her bir etikete özel ayrı bir CSS yazmak aylar hatta yıllar alır. Düşünün, bir HTML sayfanız var ve içerisinde on bin tane etiket var. Her birine teker teker CSS yazmak yıllanızı alabilir! Bu sebeb diğer yöntemler kullanılır.</pre>
+
+        <h3>Dahili CSS</h3>
+        <pre id="preh3">Dahili CSS ise HTML sayfasının içerisine yazılan <code>style</code> etiketidir. Bu yöntem bir öncekine daha kolaydır. Örnek</pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    &lt;!-- Genellikle head kısmına yazılır  -->
+    &lt;style>
+        h1{
+            color: yellowgreen;
+        }
+    &lt;/style>
+
+    &lt;title>Document&lt;/title>
+&lt;/head>
+&lt;body>
+    &lt;h1 style="color: red;">Satır İçi CSS&lt;/h1> &lt;!-- style özelliği ile mümkün olur -->
+
+    &lt;h1>Dahili CSS&lt;/h1>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/13 CSS Giriş.html/2.png" alt="13.2" width="100%">
+        </div>
+
+        <pre id="preh3">Pek tabi bu yöntemin sıkıntısı ise her HTML dosyası için ayrı ayrı <code>style</code> etiketi yazmaktır. Bu da zaman kaybına yol açar.</pre>
+
+        <h3>Harici CSS</h3>
+        <pre id="preh3">Bu yöntem ise HTML dışı bir CSS dosyasında CSS alınır. HTML'de ise tek yapılması gereken <code>&lt;link rel="stylesheet" href="index.css"></code> denilerek CSS dosyasın çağırmaktır.</pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    &lt;link rel="stylesheet" href="index.css">
+
+    &lt;title>Document&lt;/title>
+&lt;/head>
+&lt;body>
+    &lt;h1 style="color: red;">Satır İçi CSS&lt;/h1>
+
+    &lt;h1>Dahili CSS&lt;/h1>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">h1{
+    color: pink;
+}</code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/13 CSS Giriş.html/3.png" alt="13.3" width="100%">
+        </div>
+
+        <pre id="preh3">Bu yöntem aralarında en kullanışlı olandır. Çünkü tek kaynak kodla bütün HTML dosyalarına hükmedebiliriz.</pre>
+
+        <h2>CSS Sözdizimi</h2>
+        <pre id="preh2">CSS sözdizimi olarak aşağıdaki gibidir;</pre>
+
+        <pre id="codeh2"><span>ornek.css</span><code class="language-css">secici:ozellik{
+    ozellikligi: deger;
+}</code></pre>
+
+        <h2>CSS'de Yorum Satırı</h2>
+        <pre id="preh2">CSS'de yorum satırlarını için <code>/*  */</code> kullanılır.</pre>
+        
+        <h2>Basamaklı Yapı</h2>
+        <pre id="preh2">CSS'in isminde de geçen bu ifade, bir etiket üzerindeki CSS'lerin hangi sıraya göre öncelik verilceğini belirten bir sistemdir. Sıralama ise şu şekildedir; Satır İçi CSS > ID ile Olan CSS > Class ile Olan CSS > Etikete göre Olan CSS şeklindedir.</pre>
+        
+        <pre id="preh2">Örnek olarak; Bir etikete iki tür CSS etki etsin. Satır içi "mavi", etikete göre olan CSS'de "yeşil" desin. Tarayıcı bunlardan "mavi" diyen satır için CSS'si uygular.</pre>
+
+        <h3>!important Özelliği</h3>
+        <pre id="preh3">Sıralama dışında olan ve uygulanan özelliğin ne olursa olsun DİREKT olarak uygulamasını sağlayan bir anahtar kelimedir.</pre>
+
+        <pre id="preh3">Örneğimizden gidersek eğer etikete göre olan CSS'simizde <code>!important</code> anahtar kelimesi var ise tarayıcı satır içi CSS'si geçersiz kılar ve etiketi "yeşil" yapar.</pre>
+
+        <h2>Kaynakça</h2>
+        <ul>
+            <li><a href="https://en.wikipedia.org/wiki/CSS">https://en.wikipedia.org/wiki/CSS</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction">https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction</a></li>
+            <li><a href="https://www.w3schools.com/css/css_important.asp">https://www.w3schools.com/css/css_important.asp</a></li>
+        </ul>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+    <footer style="position: fixed; left: 0; bottom: 0; width: 100%; background: transparent; text-align: center; padding: 10px 0; z-index: 100;">
+        <div>
+            <a href="./12 SVG.html" style="margin-right: 20px; cursor:pointer;">
+                &larr; Önceki
+            </a>
+            <a href="" style="cursor:pointer;">
+                Sonraki &rarr;
+            </a>
+        </div>
+        <div>
+            <p>&copy; 2026 Data's Book</p>
+        </div>
+
+        <div style="position: absolute; right: 20px; bottom: 20px;">
+            <a href="./1 Web İçindekiler.html" style="text-decoration: none;">
+                İçindekiler
+            </a>
+        </div>
+    </footer>
+</body>
+</html>
+
+<!-- Muhammet Enes nam-ı diğer Data Delete tarafından sevgi ile yapıldı <3 -->

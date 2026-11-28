@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data's Book on Web</title>
+
+    <link rel="icon" type="image/x-icon" href="../Sources/favicon.svg">
+
+    <script src="../Sources/JS/setBackgroundMedia.js"></script>
+
+    <link rel="stylesheet" href="../Sources/JS/hljs/atom-one-dark-reasonable.css">
+    <script src="../Sources/JS/hljs/highlight.min.js"></script>
+    <script>
+        window.onload = function() {
+            hljs.highlightAll();
+        };
+    </script>
+
+    <link rel="stylesheet" href="../Sources/CSS/main.css">
+</head>
+<body>
+    <h1>SVG</h1>
+
+    <div style="height: 100px;"></div>
+    
+    <div id="mainDiv">
+        <h2>SVG Nedir?</h2>
+        <pre id="preh2">SVG veya Scalable Vector Graphics(Ölçeklenebilir Vektör Grafikleri), HTML gibi yazılan ve görüntülenebilen bir fotoğraf formattır.</pre>
+        
+        <pre id="preh2">SVG aslında bildiğimiz fotoğraflara hiç ama hiç benzemezler. Çünkü etiketler ile yazılır ama fotoğraf gibi gözükürler. Peki nasıl? Cevap matematik! SVG yaptığı işlem şu; Girilen etiketleri bir matematik formülünden geçirerek ekrana çizgiler veya geometrik şekiller çizmektir. Bu sistem ile beraber pikselleşmeninde önüne geçilir.</pre>
+
+        <pre id="preh2">İlla ki görmüşsünüzdür, fotoğraflara yakınlaştığınızda "pikselleşme" olayını... Bu durum fotoğrafların yapısında bulunur. Fotoğraflar renkli piksellerin kodlarını taşır. Bu kodlarını ne insan nede makine okuyabilir. Peki nasıl normal fotoğrafları görebiliyoruz? Bilgisayarda bu işi yapan motorlar vardır. Bu motorlar veya sistemler, kaynak koda bakarak "Şu sütün ve satırda şu renkte ve alfa değerinde piksel var" der ve ekrana pikseli çizer. Kulağa muazzam gelsede yakınlaştırma gibi olaylarda "pikselleşme" meydana gelerek görüntünün bozulmasına yol açar.</pre>
+
+        <pre id="preh2">Peki SVG neyi farklı yapıyorda asla pikselleşmiyor? İlk olarak geleneksel fotoğraflar dosyalarının kaynak kodunu içermez. SVG direkt olarak HTML veya HTML alt dili olan XML'den kodlarınır. Dolayısıyla insan ve makine rahatlıkla bu kodu okuyabilir. İkincisi, geleneksel fotoğraf formatlarında olan "Şu piksel şuraya" mantığı yerine "Şu koordinattan şu koordinatta çizgi" gibi matematiğe dayalı işlem yapmasıdır. Pikseller sabit boyutta nesnelerdir. Fakat SVG'deki elemanlar sabit boyutta değildir. Büyük oranda matematiksel formüllere dayanır. Böylelikle hangi boyutta olursa olsun, formülde yazılan işlemler kendisine göre değil ekranın boyutuna göre hesaplanır. Bu da büyük oranda dinamiklik sağlar.</pre>
+
+        <pre id="preh2">Bu sebeblerden dolayı SVG'i bir çok yer kullanılır. Özellikle şirket logoları SVG ile yapılır. Örnek olarak küçük nesnelere baskı yapan bir şirket, baskısı yapılıcak olan fotoğrafı SVG üzerinden tasarlar ve basar. İşte matematik bu gibi alanlarda çok ama çok işimize yaramaktadır!</pre>
+
+        <h2>SVG Tasarlama</h2>
+        <pre id="preh2">SVG tasarlamak için öncelikle "index.svg" adlı bir dosya oluşturalım ve IDE içerisinde açalım.</pre>
+
+        <h3>Kök Etiket</h3>
+        <pre id="preh3">Her SVG formatında bulunan <code>&lt;svg>&lt;/svg></code> etiketi bulunmaktadır. Bu etiket genel SVG dosyasının özelliklerini belirler. Hangi boyutta olucağını, hangi renkte veya hangi standarta göre olduğunu belirten kök etikettir. Her SVG dosyasında bulunur. İç içe kullanımıda mevcuttur. Özellikleri aşağıda verilmiştir;</pre>
+
+        <ul id="listh3">
+            <li><code>xmlns</code> özelliği, hangi standart kullanıldığını ifade eder. Çoğunlukla W3C(World Wibe Web Consortium) standartı kullanıldığı için "http://www.w3.org/2000/svg" kullanılır.</li>
+            <li><code>width</code> özelliği, SVG dosyasının boyutunu belirler.</li>
+            <li><code>heigth</code> özelliği, SVG dosyasının boyutunu belirler.</li>
+            <li><code>fill</code> özelliği, SVG dosyasının genel rengini belirler.</li>
+            <li><code>stroke</code> özelliği, SVG dosyasının genel <code>border</code> özelliğinin rengini belirler.</li>
+            <li><code>stroke-width</code> özelliği, <code>stroke</code> özelliğinin genişliğini ayarlar.</li>
+        </ul>
+
+        <pre id="preh3">Şimdi SVG az önce bahsettiğimiz üzere şirketlerin logolarında kullanılığından, kendi şirketimizin logosunu SVG ile tasarlayalım. Ben kendi şirketim olan DataBaseCompany(Gerçek olmasada ileride kurucak olucağım şirket) logosunu tasarlayalım!</pre>
+
+        <pre id="codeh3"><span>index.svg</span><code class="language-svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="white" stroke="lightgray" stroke-width="1">
+&lt;/svg></code></pre>
+
+        <pre id="codeh3"><span>önizleme</span><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="white" stroke="lightgray" stroke-width="1">
+</svg></pre>
+
+        <h3>Dikdörtgenler</h3>
+        <pre id="preh3">Bir dikdörtgen için <code>&lt;rect>&lt;/rect></code> etiketi kullanılır. Aşağıda özellikleri verilmiştir;</pre>
+
+        <ul id="listh3">
+            <li><code>x</code> özelliği, koordinat sistemindeki yataydaki konumu belirtir.</li>
+            <li><code>y</code> özelliği, koordinat sistemindeki dikeydeki konumu belirtir.</li>
+            <li><code>rx</code> özelliği, kenar yumuşatma özelliğini ayarlar.</li>
+        </ul>
+
+        <pre id="preh3">Hadi bir örnek yapalım;</pre>
+
+        <pre id="codeh3"><span>index.svg</span><code class="language-svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="white" stroke="lightgray" stroke-width="1">
+    &lt;rect x="5" y="5" width="10" height="10"/> &lt;!-- Normal dikdörtgen -->
+    &lt;rect x="5" y="20" width="10" height="10" fill="red"/> &lt;!-- Renkli dikdörtgen -->
+    &lt;rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> &lt;!-- Renkli ve kenarlı dikdörtgen -->
+    &lt;rect x="5" y="50" width="10" height="10" rx="2.5"/> &lt;!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    &lt;!-- Uzun versiyonları -->
+
+    &lt;rect x="20" y="5" width="40" height="10"/> 
+    &lt;rect x="20" y="20" width="40" height="10" fill="red"/>
+    &lt;rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    &lt;rect x="20" y="50" width="40" height="10" rx="2.5"/>
+&lt;/svg></code></pre>
+
+        <pre id="codeh3"><span>önizleme</span><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="white" stroke="lightgray" stroke-width="1">
+    <rect x="5" y="5" width="10" height="10"/> <!-- Normal dikdörtgen -->
+    <rect x="5" y="20" width="10" height="10" fill="red"/> <!-- Renkli dikdörtgen -->
+    <rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> <!-- Renkli ve kenarlı dikdörtgen -->
+    <rect x="5" y="50" width="10" height="10" rx="2.5"/> <!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    <!-- Uzun versiyonları -->
+
+    <rect x="20" y="5" width="40" height="10"/> 
+    <rect x="20" y="20" width="40" height="10" fill="red"/>
+    <rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    <rect x="20" y="50" width="40" height="10" rx="2.5"/>
+</svg></pre>
+
+        <h3>Daireler</h3>
+        <pre id="preh3">Daire için <code>&lt;circle>&lt;/circle></code> etiketi kullanılır. Özellikleri aşağıda verilmiştir;</pre>
+
+        <ul id="listh3">
+            <li><code>cx</code> özelliği, dairenin koordinat sistemindeki yataydaki konumunu ayarlar.</li>
+            <li><code>cy</code> özelliği, dairenin koordinat sistemindeki dikey konumu ayarlar.</li>
+            <li><code>r</code> özelliği, dairenin çapını ayarlar.</li>
+        </ul>
+
+        <pre id="codeh3"><span>index.svg</span><code class="language-svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="64" height="128" fill="white" stroke="lightgray" stroke-width="1">
+    &lt;rect x="5" y="5" width="10" height="10"/> &lt;!-- Normal dikdörtgen -->
+    &lt;rect x="5" y="20" width="10" height="10" fill="red"/> &lt;!-- Renkli dikdörtgen -->
+    &lt;rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> &lt;!-- Renkli ve kenarlı dikdörtgen -->
+    &lt;rect x="5" y="50" width="10" height="10" rx="2.5"/> &lt;!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    &lt;!-- Uzun versiyonları -->
+
+    &lt;rect x="20" y="5" width="40" height="10"/> 
+    &lt;rect x="20" y="20" width="40" height="10" fill="red"/>
+    &lt;rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    &lt;rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    &lt;!-- Daireler -->
+
+    &lt;circle cx="10" cy="70" r="5"/>
+    &lt;circle cx="10" cy="85" r="5" fill="yellow"/>
+    &lt;circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    &lt;circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> &lt;!-- İçi boş daire -->
+&lt;/svg></code></pre>
+
+        <pre id="codeh3"><span>önizleme</span><svg xmlns="http://www.w3.org/2000/svg" width="64" height="128" fill="white" stroke="lightgray" stroke-width="1">
+    <rect x="5" y="5" width="10" height="10"/> <!-- Normal dikdörtgen -->
+    <rect x="5" y="20" width="10" height="10" fill="red"/> <!-- Renkli dikdörtgen -->
+    <rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> <!-- Renkli ve kenarlı dikdörtgen -->
+    <rect x="5" y="50" width="10" height="10" rx="2.5"/> <!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    <!-- Uzun versiyonları -->
+
+    <rect x="20" y="5" width="40" height="10"/> 
+    <rect x="20" y="20" width="40" height="10" fill="red"/>
+    <rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    <rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    <!-- Daireler -->
+
+    <circle cx="10" cy="70" r="5"/>
+    <circle cx="10" cy="85" r="5" fill="yellow"/>
+    <circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    <circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> <!-- İçi boş daire -->
+</svg></pre>
+
+        <h3>Elipsler</h3>
+        <pre id="preh3">Elips için <code>&lt;ellipse>&lt;/ellipse></code> etiketi kullanılır. Aşağıda özellikleri verilmiştir;</pre>
+
+        <ul id="listh3">
+            <li><code>rx</code> özelliği, yataydaki çapı ayarlar.</li>
+            <li><code>ry</code> özelliği, dikeydeki çapı ayarlar.</li>
+        </ul>
+
+        <pre id="codeh3"><span>index.svg</span><code class="language-svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="64" height="128" fill="white" stroke="lightgray" stroke-width="1">
+    &lt;rect x="5" y="5" width="10" height="10"/> &lt;!-- Normal dikdörtgen -->
+    &lt;rect x="5" y="20" width="10" height="10" fill="red"/> &lt;!-- Renkli dikdörtgen -->
+    &lt;rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> &lt;!-- Renkli ve kenarlı dikdörtgen -->
+    &lt;rect x="5" y="50" width="10" height="10" rx="2.5"/> &lt;!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    &lt;!-- Uzun versiyonları -->
+
+    &lt;rect x="20" y="5" width="40" height="10"/> 
+    &lt;rect x="20" y="20" width="40" height="10" fill="red"/>
+    &lt;rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    &lt;rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    &lt;!-- Daireler -->
+
+    &lt;circle cx="10" cy="70" r="5"/>
+    &lt;circle cx="10" cy="85" r="5" fill="yellow"/>
+    &lt;circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    &lt;circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> &lt;!-- İçi boş daire -->
+
+
+    &lt;!-- Elipsler -->
+
+    &lt;ellipse cx="40" cy="70" rx="
+    20" ry="5"/>
+    &lt;ellipse cx="40" cy="85" rx="
+    20" ry="5" fill="yellow"/>
+    &lt;ellipse cx="40" cy="100" rx="
+    20" ry="5" fill="orange" stroke="purple"/>
+    &lt;ellipse cx="40" cy="115" rx="
+    20" ry="5" fill="#00000000" stroke="purple"/>
+&lt;/svg></code></pre>
+
+        <pre id="codeh3"><span>önizleme</span><svg xmlns="http://www.w3.org/2000/svg" width="64" height="128" fill="white" stroke="lightgray" stroke-width="1">
+    <rect x="5" y="5" width="10" height="10"/> <!-- Normal dikdörtgen -->
+    <rect x="5" y="20" width="10" height="10" fill="red"/> <!-- Renkli dikdörtgen -->
+    <rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> <!-- Renkli ve kenarlı dikdörtgen -->
+    <rect x="5" y="50" width="10" height="10" rx="2.5"/> <!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    <!-- Uzun versiyonları -->
+
+    <rect x="20" y="5" width="40" height="10"/> 
+    <rect x="20" y="20" width="40" height="10" fill="red"/>
+    <rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    <rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    <!-- Daireler -->
+
+    <circle cx="10" cy="70" r="5"/>
+    <circle cx="10" cy="85" r="5" fill="yellow"/>
+    <circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    <circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> <!-- İçi boş daire -->
+
+
+    <!-- Elipsler -->
+
+    <ellipse cx="40" cy="70" rx="
+    20" ry="5"/>
+    <ellipse cx="40" cy="85" rx="
+    20" ry="5" fill="yellow"/>
+    <ellipse cx="40" cy="100" rx="
+    20" ry="5" fill="orange" stroke="purple"/>
+    <ellipse cx="40" cy="115" rx="
+    20" ry="5" fill="#00000000" stroke="purple"/>
+</svg></pre>
+
+        <h3>Çizgi</h3>
+        <pre id="preh3">Çizgi için <code>&lt;line>&lt;/line></code> etiketi kullanılır. Aşağıda özellikleri verilmiştir;</pre>
+
+        <ul id="listh3">
+            <li><code>x1</code> özelliği, birinci noktanın yataydaki konumunu ayarlar.</li>
+            <li><code>x2</code> özelliği, ikinci noktanın yataydaki konumu ayarlar.</li>
+            <li><code>y1</code> özelliği, birinci noktanın dikeyde konumu ayarlar.</li>
+            <li><code>y2</code> özelliği, ikinci noktanun dikeyde konumu ayarlar.</li>
+        </ul>
+
+        <pre id="codeh3"><span>index.svg</span><code class="language-svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="68" height="132" fill="white" stroke="lightgray" stroke-width="1">
+    &lt;rect x="5" y="5" width="10" height="10"/> &lt;!-- Normal dikdörtgen -->
+    &lt;rect x="5" y="20" width="10" height="10" fill="red"/> &lt;!-- Renkli dikdörtgen -->
+    &lt;rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> &lt;!-- Renkli ve kenarlı dikdörtgen -->
+    &lt;rect x="5" y="50" width="10" height="10" rx="2.5"/> &lt;!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    &lt;!-- Uzun versiyonları -->
+
+    &lt;rect x="20" y="5" width="40" height="10"/> 
+    &lt;rect x="20" y="20" width="40" height="10" fill="red"/>
+    &lt;rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    &lt;rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    &lt;!-- Daireler -->
+
+    &lt;circle cx="10" cy="70" r="5"/>
+    &lt;circle cx="10" cy="85" r="5" fill="yellow"/>
+    &lt;circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    &lt;circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> &lt;!-- İçi boş daire -->
+
+
+    &lt;!-- Elipsler -->
+
+    &lt;ellipse cx="40" cy="70" rx="
+    20" ry="5"/>
+    &lt;ellipse cx="40" cy="85" rx="
+    20" ry="5" fill="yellow"/>
+    &lt;ellipse cx="40" cy="100" rx="
+    20" ry="5" fill="orange" stroke="purple"/>
+    &lt;ellipse cx="40" cy="115" rx="
+    20" ry="5" fill="#00000000" stroke="purple"/>
+
+    &lt;!-- Çizgiler -->
+    &lt;line x1="64" x2="5" y1="128" y2="128"/>
+    &lt;line x1="64" x2="64" y1="5" y2="128.5"/>
+&lt;/svg></code></pre>
+
+        <pre id="codeh3"><span>önizleme</span><svg xmlns="http://www.w3.org/2000/svg" width="68" height="132" fill="white" stroke="lightgray" stroke-width="1">
+    <rect x="5" y="5" width="10" height="10"/> <!-- Normal dikdörtgen -->
+    <rect x="5" y="20" width="10" height="10" fill="red"/> <!-- Renkli dikdörtgen -->
+    <rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> <!-- Renkli ve kenarlı dikdörtgen -->
+    <rect x="5" y="50" width="10" height="10" rx="2.5"/> <!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    <!-- Uzun versiyonları -->
+
+    <rect x="20" y="5" width="40" height="10"/> 
+    <rect x="20" y="20" width="40" height="10" fill="red"/>
+    <rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    <rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    <!-- Daireler -->
+
+    <circle cx="10" cy="70" r="5"/>
+    <circle cx="10" cy="85" r="5" fill="yellow"/>
+    <circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    <circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> <!-- İçi boş daire -->
+
+
+    <!-- Elipsler -->
+
+    <ellipse cx="40" cy="70" rx="
+    20" ry="5"/>
+    <ellipse cx="40" cy="85" rx="
+    20" ry="5" fill="yellow"/>
+    <ellipse cx="40" cy="100" rx="
+    20" ry="5" fill="orange" stroke="purple"/>
+    <ellipse cx="40" cy="115" rx="
+    20" ry="5" fill="#00000000" stroke="purple"/>
+
+    <!-- Çizgiler -->
+    <line x1="64" x2="5" y1="128" y2="128"/>
+    <line x1="64" x2="64" y1="5" y2="128.5"/>
+</svg></pre>
+
+        <h3>Çokgenler</h3>
+        <pre id="preh3">Çokgenler için <code>&lt;polygon>&lt;/polygon></code> etiketi kullanılır. Aşağıda özellikleri verilmiştir;</pre>
+
+        <ul id="listh3">
+            <li><code>points</code> özelliği, çokgenini köşelerinin koordinatlarını içerir.</li>
+        </ul>
+
+        <pre id="codeh3"><span>index.svg</span><code class="language-svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="68" height="200" fill="white" stroke="lightgray" stroke-width="1">
+    &lt;rect x="5" y="5" width="10" height="10"/> &lt;!-- Normal dikdörtgen -->
+    &lt;rect x="5" y="20" width="10" height="10" fill="red"/> &lt;!-- Renkli dikdörtgen -->
+    &lt;rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> &lt;!-- Renkli ve kenarlı dikdörtgen -->
+    &lt;rect x="5" y="50" width="10" height="10" rx="2.5"/> &lt;!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    &lt;!-- Uzun versiyonları -->
+
+    &lt;rect x="20" y="5" width="40" height="10"/> 
+    &lt;rect x="20" y="20" width="40" height="10" fill="red"/>
+    &lt;rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    &lt;rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    &lt;!-- Daireler -->
+
+    &lt;circle cx="10" cy="70" r="5"/>
+    &lt;circle cx="10" cy="85" r="5" fill="yellow"/>
+    &lt;circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    &lt;circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> &lt;!-- İçi boş daire -->
+
+
+    &lt;!-- Elipsler -->
+
+    &lt;ellipse cx="40" cy="70" rx="
+    20" ry="5"/>
+    &lt;ellipse cx="40" cy="85" rx="
+    20" ry="5" fill="yellow"/>
+    &lt;ellipse cx="40" cy="100" rx="
+    20" ry="5" fill="orange" stroke="purple"/>
+    &lt;ellipse cx="40" cy="115" rx="
+    20" ry="5" fill="#00000000" stroke="purple"/>
+
+    &lt;!-- Çizgiler -->
+    &lt;line x1="64" x2="5" y1="128" y2="128"/>
+    &lt;line x1="64" x2="64" y1="5" y2="128.5"/>
+
+    &lt;polygon points="15,140 25,140 35,150 35,160 25,170 15,170 5,160 5,150"/> &lt;!-- Sekizgen örneği -->
+&lt;/svg></code></pre>
+
+        <pre id="codeh3"><span>önizleme</span><svg xmlns="http://www.w3.org/2000/svg" width="68" height="200" fill="white" stroke="lightgray" stroke-width="1">
+    <rect x="5" y="5" width="10" height="10"/> <!-- Normal dikdörtgen -->
+    <rect x="5" y="20" width="10" height="10" fill="red"/> <!-- Renkli dikdörtgen -->
+    <rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> <!-- Renkli ve kenarlı dikdörtgen -->
+    <rect x="5" y="50" width="10" height="10" rx="2.5"/> <!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    <!-- Uzun versiyonları -->
+
+    <rect x="20" y="5" width="40" height="10"/> 
+    <rect x="20" y="20" width="40" height="10" fill="red"/>
+    <rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    <rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    <!-- Daireler -->
+
+    <circle cx="10" cy="70" r="5"/>
+    <circle cx="10" cy="85" r="5" fill="yellow"/>
+    <circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    <circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> <!-- İçi boş daire -->
+text-anchor=""
+
+    <!-- Elipsler -->
+
+    <ellipse cx="40" cy="70" rx="
+    20" ry="5"/>
+    <ellipse cx="40" cy="85" rx="
+    20" ry="5" fill="yellow"/>
+    <ellipse cx="40" cy="100" rx="
+    20" ry="5" fill="orange" stroke="purple"/>
+    <ellipse cx="40" cy="115" rx="
+    20" ry="5" fill="#00000000" stroke="purple"/>
+
+    <!-- Çizgiler -->
+    <line x1="64" x2="5" y1="128" y2="128"/>
+    <line x1="64" x2="64" y1="5" y2="128.5"/>
+
+    <polygon points="15,140 25,140 35,150 35,160 25,170 15,170 5,160 5,150"/> <!-- Sekizgen örneği -->
+</svg></pre>
+
+        <h3>Yazılar</h3>
+        <pre id="preh3">Yazılar için <code>&lt;text>&lt;/text></code> etiketi kullanılır. Aşağıda özellikleri verilmiştir;</pre>
+
+        <ul id="listh3">
+            <li><code>font-size</code> özelliği, yazının karakter boyutunu ayarlar.</li>
+        </ul>
+
+        <pre id="codeh3"><span>index.svg</span><code class="language-svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="68" height="250" fill="white" stroke="lightgray" stroke-width="1">
+    &lt;rect x="5" y="5" width="10" height="10"/> &lt;!-- Normal dikdörtgen -->
+    &lt;rect x="5" y="20" width="10" height="10" fill="red"/> &lt;!-- Renkli dikdörtgen -->
+    &lt;rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> &lt;!-- Renkli ve kenarlı dikdörtgen -->
+    &lt;rect x="5" y="50" width="10" height="10" rx="2.5"/> &lt;!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    &lt;!-- Uzun versiyonları -->
+
+    &lt;rect x="20" y="5" width="40" height="10"/> 
+    &lt;rect x="20" y="20" width="40" height="10" fill="red"/>
+    &lt;rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    &lt;rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    &lt;!-- Daireler -->
+
+    &lt;circle cx="10" cy="70" r="5"/>
+    &lt;circle cx="10" cy="85" r="5" fill="yellow"/>
+    &lt;circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    &lt;circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> &lt;!-- İçi boş daire -->
+
+
+    &lt;!-- Elipsler -->
+
+    &lt;ellipse cx="40" cy="70" rx="
+    20" ry="5"/>
+    &lt;ellipse cx="40" cy="85" rx="
+    20" ry="5" fill="yellow"/>
+    &lt;ellipse cx="40" cy="100" rx="
+    20" ry="5" fill="orange" stroke="purple"/>
+    &lt;ellipse cx="40" cy="115" rx="
+    20" ry="5" fill="#00000000" stroke="purple"/>
+
+    &lt;!-- Çizgiler -->
+    &lt;line x1="64" x2="5" y1="128" y2="128"/>
+    &lt;line x1="64" x2="64" y1="5" y2="128.5"/>
+
+    &lt;!-- Çokgen -->
+
+    &lt;polygon points="15,140 25,140 35,150 35,160 25,170 15,170 5,160 5,150"/> &lt;!-- Sekizgen örneği -->
+
+    &lt;!-- Yazı örnekleri -->
+
+    &lt;text x="0" y="185" font-size="16">
+        Sekizgen
+    &lt;/text>
+    &lt;text x="0" y="195" font-size="8">
+        DataBaseCompany
+    &lt;/text>
+&lt;/svg></code></pre>
+
+        <pre id="codeh3"><span>önizleme</span><svg xmlns="http://www.w3.org/2000/svg" width="68" height="250" fill="white" stroke="lightgray" stroke-width="1">
+    <rect x="5" y="5" width="10" height="10"/> <!-- Normal dikdörtgen -->
+    <rect x="5" y="20" width="10" height="10" fill="red"/> <!-- Renkli dikdörtgen -->
+    <rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> <!-- Renkli ve kenarlı dikdörtgen -->
+    <rect x="5" y="50" width="10" height="10" rx="2.5"/> <!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    <!-- Uzun versiyonları -->
+
+    <rect x="20" y="5" width="40" height="10"/> 
+    <rect x="20" y="20" width="40" height="10" fill="red"/>
+    <rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    <rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    <!-- Daireler -->
+
+    <circle cx="10" cy="70" r="5"/>
+    <circle cx="10" cy="85" r="5" fill="yellow"/>
+    <circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    <circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> <!-- İçi boş daire -->
+
+
+    <!-- Elipsler -->
+
+    <ellipse cx="40" cy="70" rx="
+    20" ry="5"/>
+    <ellipse cx="40" cy="85" rx="
+    20" ry="5" fill="yellow"/>
+    <ellipse cx="40" cy="100" rx="
+    20" ry="5" fill="orange" stroke="purple"/>
+    <ellipse cx="40" cy="115" rx="
+    20" ry="5" fill="#00000000" stroke="purple"/>
+
+    <!-- Çizgiler -->
+    <line x1="64" x2="5" y1="128" y2="128"/>
+    <line x1="64" x2="64" y1="5" y2="128.5"/>
+
+    <!-- Çokgen -->
+
+    <polygon points="15,140 25,140 35,150 35,160 25,170 15,170 5,160 5,150"/> <!-- Sekizgen örneği -->
+
+    <!-- Yazı örnekleri -->
+
+    <text x="0" y="185" font-size="16">
+        Sekizgen
+    </text>
+    <text x="0" y="195" font-size="8">
+        DataBaseCompany
+    </text>
+</svg></pre>
+
+        <h2>SVG'i HTML'e Gömme</h2>
+        <pre id="preh2">Bu işlem gayet basittir. SVG dosyamızdaki kaynak kodu HTML dosyamıza koyalım ve bitti!</pre>
+        
+        <pre id="codeh2"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+&lt;/head>
+&lt;body>
+    &lt;h1>SVG&lt;/h1>
+
+    &lt;svg xmlns="http://www.w3.org/2000/svg" width="68" height="250" fill="white" stroke="lightgray" stroke-width="1">
+    &lt;rect x="5" y="5" width="10" height="10"/> &lt;!-- Normal dikdörtgen -->
+    &lt;rect x="5" y="20" width="10" height="10" fill="red"/> &lt;!-- Renkli dikdörtgen -->
+    &lt;rect x="5" y="35" width="10" height="10" fill="blue" stroke="aqua"/> &lt;!-- Renkli ve kenarlı dikdörtgen -->
+    &lt;rect x="5" y="50" width="10" height="10" rx="2.5"/> &lt;!-- Kenarları yumuşatılmış dikdörtgen -->
+
+    &lt;!-- Uzun versiyonları -->
+
+    &lt;rect x="20" y="5" width="40" height="10"/> 
+    &lt;rect x="20" y="20" width="40" height="10" fill="red"/>
+    &lt;rect x="20" y="35" width="40" height="10" fill="blue" stroke="aqua"/>
+    &lt;rect x="20" y="50" width="40" height="10" rx="2.5"/>
+
+    &lt;!-- Daireler -->
+
+    &lt;circle cx="10" cy="70" r="5"/>
+    &lt;circle cx="10" cy="85" r="5" fill="yellow"/>
+    &lt;circle cx="10" cy="100" r="5" fill="orange" stroke="purple"/>
+    &lt;circle cx="10" cy="115" r="5" fill="#00000000" stroke="purple"/> &lt;!-- İçi boş daire -->
+
+
+    &lt;!-- Elipsler -->
+
+    &lt;ellipse cx="40" cy="70" rx="
+    20" ry="5"/>
+    &lt;ellipse cx="40" cy="85" rx="
+    20" ry="5" fill="yellow"/>
+    &lt;ellipse cx="40" cy="100" rx="
+    20" ry="5" fill="orange" stroke="purple"/>
+    &lt;ellipse cx="40" cy="115" rx="
+    20" ry="5" fill="#00000000" stroke="purple"/>
+
+    &lt;!-- Çizgiler -->
+    &lt;line x1="64" x2="5" y1="128" y2="128"/>
+    &lt;line x1="64" x2="64" y1="5" y2="128.5"/>
+
+    &lt;!-- Çokgen -->
+
+    &lt;polygon points="15,140 25,140 35,150 35,160 25,170 15,170 5,160 5,150"/> &lt;!-- Sekizgen örneği -->
+
+    &lt;!-- Yazı örnekleri -->
+
+    &lt;text x="0" y="185" font-size="16">
+        Sekizgen
+    &lt;/text>
+    &lt;text x="0" y="195" font-size="8">
+        DataBaseCompany
+    &lt;/text>
+&lt;/svg>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <pre id="preh2">Görüntüsü;</pre>
+
+        <div id="divh2Img">
+            <img src="../Bibliography/12 SVG.html/1.png" alt="12.1" width="100%">
+        </div>
+
+        <h2>Kaynakça</h2>
+        <ul>
+            <li><a href="https://www.w3schools.com/graphics/svg_intro.asp">https://www.w3schools.com/graphics/svg_intro.asp</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/polygon">https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/polygon</a></li>
+        </ul>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+    <footer style="position: fixed; left: 0; bottom: 0; width: 100%; background: transparent; text-align: center; padding: 10px 0; z-index: 100;">
+        <div>
+            <a href="./11 Web Erişebilirlik.html" style="margin-right: 20px; cursor:pointer;">
+                &larr; Önceki
+            </a>
+            <a href="./13 CSS Giriş.html" style="cursor:pointer;">
+                Sonraki &rarr;
+            </a>
+        </div>
+        <div>
+            <p>&copy; 2026 Data's Book</p>
+        </div>
+
+        <div style="position: absolute; right: 20px; bottom: 20px;">
+            <a href="./1 Web İçindekiler.html" style="text-decoration: none;">
+                İçindekiler
+            </a>
+        </div>
+    </footer>
+</body>
+</html>
+
+<!-- Muhammet Enes nam-ı diğer Data Delete tarafından sevgi ile yapıldı <3 -->
