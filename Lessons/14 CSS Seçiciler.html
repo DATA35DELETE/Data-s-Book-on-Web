@@ -35,8 +35,249 @@
 
         <pre id="preh3">Şimdi gelin bir örnek yapalım;</pre>
         
-        <pre id="codeh3"></pre>
-    </div>
+        <pre id="codeh3"><span>index.css</span><code class="langauge-css">*{
+    color: purple;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="langauge-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;h1>Başlık&lt;/h1>
+
+    &lt;p>Paragraf&lt;/p>
+
+    &lt;a href="">Link&lt;/a>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/14 CSS Seçiciler.html/1.png" alt="14.1" width="100%">
+        </div>
+
+        <h3>Element Seçici</h3>
+        <pre id="preh3">Element seçici, HTML dosyasındaki sadece belirli etiketlere etki etmenizi sağlayan bir seçicidir.</pre>
+
+        <pre id="preh3">Şimdi başka bir örnek yapalım;</pre>
+
+                <pre id="codeh3"><span>index.css</span><code class="langauge-css">h1{
+    color: greenyellow;
+}
+
+p{
+    color: red;
+}
+
+a{
+    color: blue;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="langauge-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;h1>Başlık&lt;/h1>
+    &lt;h1>Başlık&lt;/h1>
+    &lt;h1>Başlık&lt;/h1>
+
+    &lt;p>Paragraf&lt;/p>
+    &lt;p>Paragraf&lt;/p>
+
+    &lt;a href="">Link&lt;/a>
+    &lt;a href="">Link&lt;/a>
+    &lt;a href="">Link&lt;/a>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/14 CSS Seçiciler.html/2.png" alt="14.2" width="100%">
+        </div>
+
+        <h3>Sınıflarla Seçici</h3>
+        <pre id="preh3">Sınıflar, HTML'de bir etikete etki edecek CSS'i artırmak içinm kullanılır. Örnek olarak bir <code>&lt;p>&lt;/p></code> etiketine CSS'de <code>p</code> ile erişelebilir. Eğer <code>&lt;p>&lt;/p></code> etiketine bir <code>class</code> özelliği verilse CSS'de <code>.classIsmi</code> olarak seçici olarak kullanılabilir. Sınıflar tüm HTML etiketlerine tanımlanabilir.</pre>
+
+        <pre id="preh3">Bir örnek daha geliştirelim;</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="langauge-css">h1{
+    color: greenyellow;
+}
+.baslikSinifi{
+    color: purple;
+}
+
+p{
+    color: red;
+}
+.paragrafSinifi{
+    color: pink;
+}
+
+a{
+    color: blue;
+}
+.linkSinifi{
+    color: yellow;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="langauge-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;h1>Başlık&lt;/h1>
+    &lt;h1 class="baslikSinifi">Başlık&lt;/h1>
+    &lt;h1 class="baslikSinifi">Başlık&lt;/h1>
+
+    &lt;p>Paragraf&lt;/p>
+    &lt;p class="paragrafSinifi">Paragraf&lt;/p>
+
+    &lt;a href="">Link&lt;/a>
+    &lt;a href="">Link&lt;/a>
+    &lt;a class="linkSinifi" href="">Link&lt;/a>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/14 CSS Seçiciler.html/3.png" alt="14.3" width="100%">
+        </div>
+
+        <h3>Id'lerle Seçici</h3>
+        <pre id="preh3">Id'ler, HTML etiketlerinde başka bir seçici olarak kullanabildiğimiz yapılardır. HTML etiketlerinde aynı sınıfı başka bir HTML etiketine tanımlanırken, Id'leri ise sadece tek bir etikete tanımlanabilir.</pre>
+
+        <pre id="preh3">Örneğimizi geliştirelim;</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="langauge-css">h1{
+    color: greenyellow;
+}
+.baslikSinifi{
+    color: purple;
+}
+#baslikId{
+    color: yellow;
+}
+
+p{
+    color: red;
+}
+.paragrafSinifi{
+    color: pink;
+}
+#paragrafId{
+    color: mediumorchid;
+}
+
+a{
+    color: blue;
+}
+.linkSinifi{
+    color: yellow;
+}
+#linkId{
+    color: cyan;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="langauge-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;h1>Başlık&lt;/h1>
+    &lt;h1 class="baslikSinifi">Başlık&lt;/h1>
+    &lt;h1 class="baslikSinifi" id="baslikId">Başlık&lt;/h1>
+
+    &lt;p id="paragrafId">Paragraf&lt;/p>
+    &lt;p class="paragrafSinifi">Paragraf&lt;/p>
+
+    &lt;a href="" id="linkId">Link&lt;/a>
+    &lt;a href="">Link&lt;/a>
+    &lt;a class="linkSinifi" href="">Link&lt;/a>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/14 CSS Seçiciler.html/4.png" alt="14.4" width="100%">
+        </div>
+
+        <h3>Özelliklerle Seçiciler</h3>
+        <pre id="preh3">HTML'deki etiketlerin özelliklerini CSS'de birer seçici olarak kullanabilmemiz mümkündür.</pre>
+
+        <pre id="preh3">CSS'de HTML'deki etiketlerin özelliklerine göre seçici yapabilmemiz için aşağıda tabloyu inceleyelim;</pre>
+
+        <table id="tableh3">
+            <thead>
+                <tr>
+                    <th>İsmi</th>
+                    <th>Açıklaması</th>
+                    <th>Örneği</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>[attr]</td>
+                    <td>Bir etiketin, sınıfın veya Id'nin bu özelliğe sahipse seçici olur.</td>
+                    <td>a[href]</td>
+                </tr>
+                <tr>
+                    <td>[attr="deger"]</td>
+                    <td>Bir etiketin, sınıfın veya Id'nin bu özelliğin bu değere eşit olusa seçici olur.</td>
+                    <td>a[href="https://www.google.com"]</td>
+                </tr>   
+                <tr>
+                    <td>[attr*="deger"]</td>
+                    <td>Bir etiketin, sınıfın veya Id'nin bu özelliğin değerinin içerisinde bu değer geçiyor ise seçici olur.</td>
+                    <td>a[href*="google"]</td>
+                </tr>
+                <tr>
+                    <td>[attr$="deger", i]</td>
+                    <td>Bir etiketin, sınıfın veya Id'nin bu özelliğin değerinin içerisinde bu değer en sonda ise seçici olur.</td>
+                    <td>a[href$="google"]</td>
+                </tr>
+                <tr>
+                    <td>[attr~="deger"]</td>
+                    <td>Bir etiketin, sınıfın veya Id'nin bu özelliğin değerinin içerisinde bu değer boşluklu şekilde geçiyor ise seçici olur.</td>
+                    <td>a[attr~="btn"]</td>
+                </tr>
+                <tr>
+                    <td>[attr~="deger"]</td>
+                    <td>Bir etiketin, sınıfın veya Id'nin bu özelliğin değerinin içerisinde bu değer boşluklu şekilde geçiyor ise seçici olur.</td>
+                    <td>a[attr~="btn"]</td>
+                </tr>
+                <tr>
+                    <td>[attr^="deger"]</td>
+                    <td>Bir etiketin, sınıfın veya Id'nin bu özelliğin değerinin içerisinde bu değer ile başlıyor ise seçici olur.</td>
+                    <td>a[attr^="https"]</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Kaynakça</h2>
+        <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors</a></li>
+            <li><a href="https://dev.to/teejay128/selecting-html-elements-with-css-attribute-selectors-2jhg">https://dev.to/teejay128/selecting-html-elements-with-css-attribute-selectors-2jhg</a></li>
+        </ul>
+    </div> 
 
     <div style="height: 100px;"></div>
 

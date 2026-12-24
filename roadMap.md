@@ -242,7 +242,7 @@
   - **Element Seçici**: `p`, `h1`, `div`. Tanım. Örnek.
   - **Class Seçici**: `.className`. Tanım. Örnek.
   - **ID Seçici**: `#idName`. Tanım. Örnek.
-  - **Attribute Seçici**: `[attr]`, `[attr="value"]`, `[attr~="value"]`, `[attr|="value"]`, `[attr^="value"]`, `[attr$="value"]`, `[attr*="value"]`. Tanım. Tablo Halinde. Örnek.
+  - **Attribute Seçici**: `[attr]`, `[attr="value"]`, `[attr~="value"]`, `[attr^="value"]`, `[attr$="value"]`, `[attr*="value"]`. Tanım. Tablo Halinde. Örnek.
 - **Birleştirici Seçiciler (Combinators)**
   - **Soyundan Gelen (Descendant)**: `A B`. Tanım. Örnek.
   - **Doğrudan Çocuk (Child)**: `A > B`. Tanım. Örnek.
