@@ -272,19 +272,360 @@ a{
             </tbody>
         </table>
 
-        <h3>Birleşik Seçiciler</h3>
-        <pre id="preh3">Birleşik seçiciler, CSS'de bir birden fazla seçiciyi aynı stille almamızı sağlayan araçlardır.</pre>
+        <h2>Birleşik Seçiciler</h2>
+        <pre id="preh2">Birleşik seçiciler, CSS'de bir birden fazla seçiciyi aynı stille almamızı sağlayan araçlardır.</pre>
 
-        <pre id="preh3">Örneğimizi geliştirelim;</pre>
+        <pre id="preh2">Örneğimizi geliştirelim;</pre>
 
-        <pre id="codeh3"><span>index.css</span><code class="langauge-css>"></code></pre>
+        <pre id="codeh2"><span>index.css</span><code class="langauge-css>">h1{
+    color: greenyellow;
+}
+.baslikSinifi, #baslikId{
+    color: purple;
+}
 
-        <pre id="codeh3"><span>index.html</span><code class="langauge-html>"></code></pre>
+p, a{
+    color: red;
+}
+</code></pre>
+
+        <pre id="codeh2"><span>index.html</span><code class="langauge-html>">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;h1>Başlık&lt;/h1>
+    &lt;h1 class="baslikSinifi">Başlık&lt;/h1>
+    &lt;h1 class="baslikSinifi" id="baslikId">Başlık&lt;/h1>
+
+    &lt;p id="paragrafId">Paragraf&lt;/p>
+    &lt;p class="paragrafSinifi">Paragraf&lt;/p>
+
+    &lt;a href="" id="linkId">Link&lt;/a>
+    &lt;a href="">Link&lt;/a>
+    &lt;a class="linkSinifi" href="">Link&lt;/a>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh2Img">
+            <img src="../Bibliography/14 CSS Seçiciler.html/5.png" alt="4.5" width="100%">
+        </div>
+
+        <h2>Ebeveynden Çocuğa Seçiciler</h2>
+        <pre id="preh2">Ebeveyn kavramı XML veya HTML benzeri dillerde, etiketin bir üstü etiketi ile ilişkisidir.Etiketin üstündeki etikete "Ebeveyn", o etiketin altındaki etikete ise "Çocuk" denir. Bu ilişkiyi kullanarak seçiciler oluşturalabilir.</pre>
+
+        <pre id="preh2">Aşağıdaki tabloda farklı yöntemlerle Ebeveyn-Çocuk ilişkisini kullanılarak yapılabilen seçiciler verilmiştir.</pre>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>İsmi</th>
+                    <th>Açıklaması</th>
+                    <th>Örneği</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>etiket1 etiket2</td>
+                    <td>etiket1'in içerisindeki bütün etiket2'lere bu özellikleri uygula.</td>
+                    <td>div h3</td>
+                </tr>
+                <tr>
+                    <td>etiket1 > etiket2</td>
+                    <td>etiket1'in içerisindeki sadece birinci dereceden olan çocuklarla, yani alt çocuk olmayan bütün etiketlere uygula.</td>
+                    <td>div > h3</td>
+                </tr>
+                <tr>
+                    <td>etiket1 + etiket2</td>
+                    <td>etiket1 ve etiket2 aynı ebeveynde ve ard arda ise etiket2'e bu stili uygula.</td>
+                    <td>li + li</td>
+                </tr>
+                <tr>
+                    <td>etiket1 ~ etiket2</td>
+                    <td>etiket1 ve etiket2 aynı ebeveynde, aralarında boşluk olsada olmasada ard arda ise etiket2'e bu stili uygula.</td>
+                    <td>li + li</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Meta Sınıflarla Seçiciler</h2>
+        <pre id="preh2">Bu seçiciler farklı bir etiket veya sınıftan çok aynı elemandaki söz konusu değişiklik veya durum oluştuğunda CSS'i uygulayan, durum kalktığında ise CSS'i de kaldıran bir seçicidir.</pre>
+
+        <pre id="preh2">Örnek olarak bu durumu inceleyelim;</pre>
+
+        <pre id="codeh2"><span>index.css</span><code class="language-css">a:hover, p:hover{
+    color: red;
+}</code></pre>
+
+        <pre id="codeh2"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;h1>Başlık&lt;/h1>
+    &lt;h1 class="baslikSinifi">Başlık&lt;/h1>
+    &lt;h1 class="baslikSinifi" id="baslikId">Başlık&lt;/h1>
+
+    &lt;p id="paragrafId">Paragraf&lt;/p>
+    &lt;p class="paragrafSinifi">Paragraf&lt;/p>
+
+    &lt;ul>
+        &lt;li>&lt;a href="" id="linkId">Link&lt;/a>&lt;/li>
+        &lt;li>&lt;a href="" id="linkId">Link&lt;/a>&lt;/li>
+        &lt;a href="">&lt;/a>
+        &lt;li>&lt;a href="">Link&lt;/a>&lt;/li>
+        &lt;a href="">&lt;/a>
+        &lt;li>&lt;a class="linkSinifi" href="">Link&lt;/a>&lt;/li>
+    &lt;/ul>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh2Vid">
+            <video src="../Bibliography/14 CSS Seçiciler.html/6.mp4" alt="4.6" width="100%"></video>
+        </div>
+
+        <pre id="preh2">Aşağıdaki tabloda kullanılan meta sınıflı seçiciler verilmiştir;</pre>
+
+        <table id="tableh2">
+            <thead>
+                <tr>
+                    <th>İsmi</th>
+                    <th>Açıklaması</th>
+                    <th>Örneği</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>:hover</td>
+                    <td>Farenin imleci etiketin üstüne geldiğinde aktfileşir.</td>
+                    <td>p:hover</td>
+                </tr>
+                <tr>
+                    <td>:active</td>
+                    <td>Etiketle kullanıcı ilgilendiğinde(tıkladığında veya yazdığında) aktifleşir.</td>
+                    <td>button:active</td>
+                </tr>
+                <tr>
+                    <td>:focus</td>
+                    <td>Etiketle kullanıcı odaklandığında aktifleşir.</td>
+                    <td>button:focus</td>
+                </tr>
+                <tr>
+                    <td>:focus-within</td>
+                    <td>Etiketle veya çocuklarıyla kullanıcı odaklandığında aktifleşir.</td>
+                    <td>div:focus</td>
+                </tr>
+                <tr>
+                    <td>:visited</td>
+                    <td>Önceden etkileşime geçilmiş bir link etiketine uygular.</td>
+                    <td>a:visited</td>
+                </tr>
+                <tr>
+                    <td>:link</td>
+                    <td>Önceden etkileşime geçilmemiş link etiketlerine uygular.</td>
+                    <td>a:visited</td>
+                </tr>
+                <tr>
+                    <td>:first-child</td>
+                    <td>Bir ebeveynin içerisinde eğer ilk çocuk kendisi ise uygular.</td>
+                    <td>p:first-child</td>
+                </tr>
+                <tr>
+                    <td>:last-child</td>
+                    <td>Bir ebeveynin içerisinde eğer son çocuk kendisi ise uygular.</td>
+                    <td>p:last-child</td>
+                </tr>
+                <tr>
+                    <td>ebeveyn cocuk:nth-child(etiketSirasi)</td>
+                    <td>Bir ebeveynin içindeki istediğimiz sıradaki çocuğa uygular.</td>
+                    <td>div p:nth-child(2) &lt;!-- Div etiketinin içerisindeki 2. p etiketine bu özellikleri uygulatır --></td>
+                </tr>
+                <tr>
+                    <td>ebeveyn cocuk:nth-last-child(etiketSirasi)</td>
+                    <td>Bir ebeveynin içindeki istediğimiz sıradaki çocuğun sonraki çocuğuna uygular.</td>
+                    <td>div p:nth-last-child(2)</td>
+                </tr>
+                <tr>
+                    <td>ebeveyn cocuk:nth-of-type(even | odd)</td>
+                    <td>Bir ebeveynin içindeki çocukların; çift sırada olanları "even", tek sırada olanlarında "odd" ile bu stili uygular.</td>
+                    <td>div p:nth-of-type(odd)</td>
+                </tr>
+                <tr>
+                    <td>ebeveyn cocuk:only-child</td>
+                    <td>Bir ebeveynde sadece "cocuk" varsa uygular.</td>
+                    <td>div p:only-child</td>
+                </tr>
+                <tr>
+                    <td>:checked</td>
+                    <td>Input etiketlerinden Checkbox ve Radio türlerinde eğer işaretlenmişseler ise uygular.</td>
+                    <td>input[type="checkbox"]:checked</td>
+                </tr>
+                <tr>
+                    <td>:disable</td>
+                    <td>Form etiketlerinde eğer <code>disable</code> özelliği tanımlanmış ise uygular.</td>
+                    <td>input:checked</td>
+                </tr>
+                <tr>
+                    <td>:enable</td>
+                    <td>Form etiketlerinde eğer <code>disable</code> özelliği tanımlanmamış ise uygular.</td>
+                    <td>input[type="checkbox"]:enable</td>
+                </tr>
+                <tr>
+                    <td>:required</td>
+                    <td>Form etiketlerinde eğer <code>required</code> özelliği tanımlanmış ise uygular.</td>
+                    <td>input:required</td>
+                </tr>
+                <tr>
+                    <td>:optional</td>
+                    <td>Form etiketlerinde eğer <code>optional</code> özelliği tanımlanmış ise uygular.</td>
+                    <td>input:required</td>
+                </tr>
+                <tr>
+                    <td>:valid</td>
+                    <td>Form etiketlerinde eğer formata uygun ise stili uygular.</td>
+                    <td>input:valid</td>
+                </tr>
+                <tr>
+                    <td>:invalid</td>
+                    <td>Form etiketlerinde eğer formata uygun değilse stili uygular.</td>
+                    <td>input:valid</td>
+                </tr>
+                <tr>
+                    <td>:in-range</td>
+                    <td>Form etiketlerinde belirli bir <code>min</code> veya <code>max</code> tanımlanmış ve bu sınırlar aşılmamış ise uygular.</td>
+                    <td>input:in-range</td>
+                </tr>
+                <tr>
+                    <td>:out-of-range</td>
+                    <td>Form etiketlerinde belirli bir <code>min</code> veya <code>max</code> tanımlanmış ve bu sınırlar aşılmış ise uygular.</td>
+                    <td>input:out-of-range</td>
+                </tr>
+                <tr>
+                    <td>:placeholder-shown</td>
+                    <td>Form etiketlerinde bir <code>placeholder</code> tanımlanmış ise uygular.</td>
+                    <td>input:placeholder-shown</td>
+                </tr>
+                <tr>
+                    <td>:read-only</td>
+                    <td>Form etiketlerindeki değer değiştirilemez ise uygular.</td>
+                    <td>input:read-only</td>
+                </tr>
+                <tr>
+                    <td>:root</td>
+                    <td>Belgedeki en üstdeki yani kökdeki etikete uygular. HTML sayfalarında bu kök <code>&lt;html>&lt;/html></code> etiketidir.</td>
+                    <td>:root</td>
+                </tr>
+                <tr>
+                    <td>:empty</td>
+                    <td>Etiketin içerisi tamamiyle boş ise uygular.</td>
+                    <td>div:empty</td>
+                </tr>
+                <tr>
+                    <td>:not(ifade)</td>
+                    <td>Etiketin parantez içerisindeki bilgileri içermiyorsa uygular.</td>
+                    <td>p:not(.pSinifi)</td>
+                </tr>
+                <tr>
+                    <td>:is(ifade)</td>
+                    <td>Etiketin parantez içerisindeki bilgileri içeriyorsa uygular.</td>
+                    <td>p:is(.pSinifi)</td>
+                </tr>
+                <tr>
+                    <td>:has(etiket)</td>
+                    <td>Etiketin parantez içerisindeki etiketi içeriyorsa ebeveyn etiketine uygular.</td>
+                    <td>div:has(p)</td>
+                </tr>
+                <tr>
+                    <td>:target</td>
+                    <td>Bir link ile aynı sayfadaki başka alana giden ve o alanın Id'sine sahip olanlara uygulanır.Kullanıcı link bağlantısı ile gitti an aktifleşir. Başka bir alana gitdiğinde inaktif olur.</td>
+                    <td>div:target</td>
+                </tr>
+                <tr>
+                    <td>:lang(dilKodu)</td>
+                    <td>Etikette <code>lang</code> özelliği ile belirtilen dil kodu parantezlerdeki dil koduna eşit ise uygular.</td>
+                    <td>p:lang(en)</td>
+                </tr>
+                <tr>
+                    <td>::before</td>
+                    <td>Etiketin "Önceki Kısmı" olarak kullanılır. Her etiketin bir <code>before</code> kısmı vardır. Bu kısımlar içerisine CSS ile <code>content</code> yazılmadık süreççe görünmezler. Ne zaman biz bu alana <code>content</code> özelliği ile bir ifade yazarız o zaman görünür hale gelir.</td>
+                    <td>div::before
+                        {
+                            content: "Bu kısım div etiketinden önceki kısımdır.";
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td>::after</td>
+                    <td>Etiketin "Sonraki Kısmı" olarak kullanılır. Her etiketin bir <code>after</code> kısmı vardır. Bu kısımlar içerisine CSS ile <code>content</code> yazılmadık süreççe görünmezler. Ne zaman biz bu alana <code>content</code> özelliği ile bir ifade yazarız o zaman görünür hale gelir.</td>
+                    <td>div::after</td>
+                </tr>
+                <tr>
+                    <td>::first-line</td>
+                    <td>Etiketin içeriğindeki yazıların, etiketin başından ekranın sınıra kadar olan yazıları etkiler. Diğerlerini etikilemez</td>
+                    <td>p::first-line</td>
+                </tr>
+                <tr>
+                    <td>::first-letter</td>
+                    <td>Etiketin içeriğindeki yazının sadece ilk harfini etkiler.</td>
+                    <td>p::first-letter</td>
+                </tr>
+                <tr>
+                    <td>::selection</td>
+                    <td>Kullanıcı imleci ile bir yazı ifadesini seçtiğinde aktifleşir.</td>
+                    <td>::selection</td>
+                </tr>
+                <tr>
+                    <td>::marker</td>
+                    <td>Liste ögelerinin başındaki madde simgesini <code>content</code> özelliği ile düzenlememizi sağlar.</td>
+                    <td>::marker</td>
+                </tr>
+            </tbody>
+        </table>
 
         <h2>Kaynakça</h2>
         <ul>
             <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors</a></li>
             <li><a href="https://dev.to/teejay128/selecting-html-elements-with-css-attribute-selectors-2jhg">https://dev.to/teejay128/selecting-html-elements-with-css-attribute-selectors-2jhg</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Next-sibling_combinator">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Next-sibling_combinator</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Subsequent-sibling_combinator">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Subsequent-sibling_combinator</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:active">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:active</a></li>
+            <li><a href="https://www.w3schools.com/cssref/sel_focus.php">https://www.w3schools.com/cssref/sel_focus.php</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-within">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-within</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:visited">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:visited</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:link">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:link</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:first-child">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:first-child</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-of-type">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-of-type</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:only-child">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:only-child</a></li>
+            <li><a href="https://https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::selectiondeveloper.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:checked">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:checked</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:required">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:required</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:optional">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:optional</a></li>
+            <li><a href="https://www.geeksforgeeks.org/css/css-invalid-selector/">https://www.geeksforgeeks.org/css/css-invalid-selector/</a></li>
+            <li><a href="https://www.geeksforgeeks.org/css/css-valid-selector/">https://www.geeksforgeeks.org/css/css-valid-selector/</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:in-range">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:in-range</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:out-of-range">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:out-of-range</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:placeholder-shown">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:placeholder-shown</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:read-only">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:read-only</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:read-write">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:read-write</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:root">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:root</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:empty">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:empty</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:not">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:not</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:is">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:is</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:target">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:target</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::after">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::after</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::first-line">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::first-line</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::first-letter">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::first-letter</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::selection">https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::selection</a></li>
         </ul>
     </div> 
 

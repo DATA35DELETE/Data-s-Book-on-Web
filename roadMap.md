@@ -250,14 +250,13 @@
   - **Genel Kardeş (General Sibling)**: `A ~ B`. Tanım. Örnek.
 - **Grup Seçici**: `A, B`. Tanım. Örnek.
 - **Pseudo-Class Seçiciler**
-  - **Durumsal**: `:hover`, `:active`, `:focus`, `:focus-within`, `:focus-visible`, `:visited`, `:link`. Tanım. Örnek.
-  - **Yapısal**: `:first-child`, `:last-child`, `:nth-child(n)`, `:nth-last-child(n)`, `:nth-of-type(n)`, `:first-of-type`, `:last-of-type`, `:only-child`, `:only-of-type`. Tanım. Örnek.
+  - **Durumsal**: `:hover`, `:active`, `:focus`, `:focus-within`,`:visited`, `:link`. Tanım. Örnek.
+  - **Yapısal**: `:first-child`, `:last-child`, `:nth-child(n)`, `:nth-last-child(n)`, `:nth-of-type(n)`, `:only-child`, `:only-of-type`. Tanım. Örnek.
   - **Form**: `:checked`, `:disabled`, `:enabled`, `:required`, `:optional`, `:valid`, `:invalid`, `:in-range`, `:out-of-range`, `:placeholder-shown`, `:read-only`, `:read-write`. Tanım. Örnek.
-  - **Diğer**: `:root`, `:empty`, `:not()`, `:is()`, `:where()`, `:has()`, `:target`, `:lang()`. Tanım. Örnek.
+  - **Diğer**: `:root`, `:empty`, `:not()`, `:is()`, `:has()`, `:target`, `:lang()`. Tanım. Örnek.
 - **Pseudo-Element Seçiciler**
   - **`::before` ve `::after`**: `content` Özelliği. Dekoratif Kullanım. Tanım. Örnek.
   - **`::first-line` ve `::first-letter`**: Tanım. Örnek.
-  - **`::placeholder`**: Form Placeholder Stili. Tanım. Örnek.
   - **`::selection`**: Seçili Metin Stili. Tanım. Örnek.
   - **`::marker`**: Liste İşareti Stili. Tanım. Örnek.
  
