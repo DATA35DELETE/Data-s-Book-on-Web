@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data's Book on Web</title>
+
+    <link rel="icon" type="image/x-icon" href="../Sources/favicon.svg">
+
+    <script src="../Sources/JS/setBackgroundMedia.js"></script>
+
+    <link rel="stylesheet" href="../Sources/JS/hljs/atom-one-dark-reasonable.css">
+    <script src="../Sources/JS/hljs/highlight.min.js"></script>
+    <script>
+        window.onload = function() {
+            hljs.highlightAll();
+        };
+    </script>
+
+    <link rel="stylesheet" href="../Sources/CSS/main.css">
+</head>
+<body>
+    <h1>Renkler</h1>
+
+    <div style="height: 100px;"></div>
+    
+    <div id="mainDiv">
+        <h2>Renk Değerleri</h2>
+        <pre id="preh2">CSS'de renkleri kullanmamız için bir sürü seçenek vardır. Hepsinin amacı aynı olsada, renkleri oluşturma yöntemleri birbirinde tamamiyle çok farklıdır. Bu değerleri öğrenmemiz renkler konusunda bilgimizi geliştirecek ve işimize en uygun yöntemli renk değerini kullanabiliceğiz. Hadi inceleyelim;</pre>
+
+        <h3>İsimden Renk Değeri</h3>
+        <pre id="preh3">CSS bizler için renk isimleriyle hazır renk değerleri sunmaktadır. Örnek olarak mavi rengini istiyorsak, HEX koduna veya RGB koduna ihtiyaç duymadan direkt olarak <code>blue</code> değerini girerek kullanabiliriz. Tabiki detaylı renkler yok ama 148 adet hazır renkler bulunur. Yani prototiplemek için harikadır.</pre>
+
+        <pre id="preh3">Örnek yapmadan önce bu sayfada tanıtıcağımız <code>background-color</code>, etiketlerin arka plan renklerini belirlememizi sağlayan bir özelliktir. Şimdi örneğe geçebiliriz.</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">.arkaplanTuruncu{
+    background-color: orange;
+}
+
+.arkaplanMavi{
+    background-color: blue;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;h1 class="arkaplanTuruncu">Arkaplanı turuncu olan başlık&lt;/h1>
+    &lt;h1 class="arkaplanMavi">Arkaplanı mavi olan başlık&lt;/h1>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh2Img">
+            <img src="../Bibliography/15 CSS Renkler.html/1.png" alt="15.1" width="100%">
+        </div>
+
+        <h3>HEX Kodu ile Renk Değeri</h3>
+        <pre id="preh3">HEX veya on altılık, renklerin en temel üç renginin(Kırmızı, Yeşil ve Mavi) değerlerinin birleşiyimiyle ortaya çıkan renk değeridir. Üç tür HEX kodu vardır. Her HEX kodu diyez etiketi ile başlar.</pre>
+
+        <pre id="codeh3"><span>ucluHexKoduGosterimi.txt</span><code class="language-txt">#RGB // Bu tür; yüzler basamağındaki rakamın kırmızı oranı, onlar basamağındaki rakamın yeşil oranını ve birler basamağındaki rakamın mavi oranını temsil ettiği şekildir. Yani HEX kodları tek bir sayı olarak değerlendirmektense ayrı ayrı üç adet olarak nitelendirilir. HEX kodu sadece onları kapsayan bir isimdir. Bu kısımda HEX kodları sıfırdan on beşe kadar değer alabilir. Fakat dokuzdan sonra rakam olmadığı için harfler kullanılır. Yani; 'A' harfi on sayısını, 'B' harfi on bir sayısını, 'C' harfi on iki sayısını, 'D' harfi on üç sayısını, 'E' on dört sayısını ve 'F' harfi on beş sayısını temsil eder. Şimdi turuncu renginin bu tür HEX kodunu gösterelim;
+
+#F90</code></pre>
+
+        <pre id="codeh3"><span>altiliHexKoduGosterimi.txt</span><code class="language-txt">#RRGGBB // Bu tür ise üçlü gösterimin genişletilmiş versiyonudur. Üçlü gösterimde renk oranlarını sadece sıfırdan on beşe kadar değer alabilirken, altılı gösterimde bu sayı sıfırdan iki yüz elli beşe kadar genişler. Böylelikle daha ince ayarlanabilir renk oranları sağlar. Şimdi turuncunun altılı HEX kodunu verelim;
+
+#FF9900</code></pre> 
+
+        <pre id="codeh3"><span>dokuzluHexKoduGosterimi.txt</span><code class="language-txt">##RRGGBBAA // Bu türde yine bir önceki altılı gösterimin Alpha değeri denilen rengin opaklığını ayarlıyan türdür. Dokuzlu gösterimde Alpha sıfırdan iki yüz elli beşe kadar değer alabilir. İki yüz elli beşe ne kadar yakınsa o kadarda opaklığı artar, ne kadar sıfıra yakınsada o kadar saydamlaşır. Turuncu renginin yarı saydam dokuzlu HEX kodunu verelim;
+
+#FF990040</code></pre>
+
+        <h3>RGB ile Renk Değerleri</h3>
+        <pre id="preh3">RGB veya RGBA, CSS'in kendisininde bulunan fonksiyondur. Bu fonksiyon eğer RGB ise üç adet parametre alır. İlk parametre sıfırdan iki yüz elli beşe kadar olan kırmızı değeri, ikinci parametre sıfırdan iki yüz elli beşe kadar olan yeşil değeri ve üçüncü parametreside yine sıfırdan iki yüz elli beşe kadar olan mavi değerini alır. RGBA olursada ek olarak dördüncü parametrede Alpha değeri olur. Aşağıda pembe renginin opak ve saydam fonksiyonu verilmiştir;</pre>
+
+        <pre id="codeh3"><span>pembeRenginRGBveRGBA.css</span><code class="language-css">rgb(255, 192, 203);
+
+rgba(255, 192, 203, 128);</code></pre>
+
+        <h3>HSL ile Renk Değerleri</h3>
+        <pre id="preh3">HSL veya HSLA, RGB'den farklı olarak kırmızı, yeşil ve mavi oranlarını kullanmaz. Renk çemberi denilen, sıfırdan üç yüz altmışa kadar derece değeri ile renkleri temsil eden bir yapıdır. Aşağıda renk çemberinin görüntüsü verilmiştir;</pre>
+
+        <div id="divh2Img">
+            <img src="https://techterms.com/img/xl/hsl_1546.png" alt="15.2" width="100%">
+        </div>
+
+        <pre id="preh3">HSL, tıpkı RGB gibi üç adet parametre alır. Birinci parametre renk çemberindeki istenilen rengin sıfır ila üç yüz altmış arasındaki derece değeri, ikinci parametre rengin sıfır ila yüz arasındaki doygunluk oranı ve üçüncü parametresi ise rengin sıfır ila yüz arasındaki parlaklık değerdir. HSLA'da da ek olarak dördüncü parametrede sıfır ila bir aralığındaki Alpha değerini alır. Camgöbeği renginin opak ve yarı saydam HSL ve HSLA verisyonlarına bakalım;
+
+        <pre id="codeh3"><span>camgobegiRengininHSLveHSLA.css</span><code class="language-css">hsl(180, 100%, 80%);
+
+hsla(180, 100%, 80%, 0.5);</code></pre>
+        </pre>
+
+        <h3>Geçerli Renk Kullanımı</h3>
+        <pre id="preh3">Geçerli renk, bir çocuğun ebeveynin CSS'inde <code>color</code> özelliğinde ne olarak tanımlanmışsa kendisininde <code>currentColor</code> değeri ile aynı rengi alabilmesine denir. Yani bir nevi ebeveynlerden çocuklara kalan renk mirasıdır. Bu durum pek kullanılmaz çünkü zaten çocuklara <code>currentColor</code> ile renk tanımlamasanızda ebeveynde <code>color</code> neyse ve çocukta <code>color</code> tanımlı değilse otomatik olarak çocuğunda <code>color</code> özelliği ebeveynlerdeki <code>color</code> özelliğinden gelir.</pre>
+
+        <pre id="preh3">Gelin bir örnek yapalım;</pre>
+        
+        <pre id="codeh3"><span>index.css</span><code class="language-css">div{
+    color: aqua;
+}
+.gecerliRenkli{
+    color: currentColor;
+}
+.kirmiziRenkli{
+    color: red;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;div>
+        &lt;p class="gecerliRenkli">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+    &lt;/div>
+
+    &lt;div>
+        &lt;p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+    &lt;/div>
+
+    &lt;div>
+        &lt;p class="kirmiziRenkli">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+    &lt;/div>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/3.png" alt="15.3" width="100%">
+        </div>
+
+        <h3>Transparant Kullanımı</h3>
+        <pre id="preh3">Transparant, renksiz ve saydam bir renk olarak kullanılır.</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">div{
+    background-color: tomato;
+
+    padding: 10px; /* Bu komutlar ilerleyen sayfalarda daha detaylı inceleceğiz */
+    margin: 5px;
+}
+
+p{
+    background-color: cadetblue;
+}
+.arkaplanSaydam{
+    background-color: transparent;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;div>
+        &lt;p class="arkaplanSaydam">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+    &lt;/div>
+
+    &lt;div>
+        &lt;p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+    &lt;/div>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/4.png" alt="15.4" width="100%">
+        </div>
+
+        <h2>Color Özelliği</h2>
+        <pre id="preh2">Örnekler bir çok kez gördüğümüz, yazı rengini değiştirebildiğimiz özelliktir. Varsayılan olarak değeri <code>black</code> veya <code>#000000</code>'dır.</pre>
+
+        <pre id="preh2">Bir örnek daha yapalım;</pre>
+
+        <pre id="codeh2"><span>index.css</span><code class="language-css">.farkliRenkli{
+    color: blue;
+}</code></pre>
+
+        <pre id="codeh2"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="farkliRenkli">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+
+    &lt;p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/5.png" alt="15.5" width="100%">
+        </div>
+
+        <h2>Opacity Özelliği</h2>
+        <pre id="preh2">Opacity özelliği, bir etiketin genel saydamlık oranını ayarlamamızı sağlar. Bir ila sıfır arasında değer alır. Bire ne kadar yakın ise o kadar opak olur.</pre>
+
+        <pre id="preh2">Gelin örneğimizi geliştirelim;</pre>
+
+        <pre id="codeh2"><span>index.css</span><code class="language-css">p{
+    background-color: blueviolet;
+    color: crimson;
+}
+.farkliRenkli{
+    background-color: yellowgreen;
+    color: blue;
+}
+
+.yariSaydam{
+    opacity: 0.5;
+}</code></pre>
+
+        <pre id="codeh2"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="farkliRenkli">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+
+    &lt;p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+    
+    &lt;p class="yariSaydam">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+
+    &lt;p class="farkliRenkli yariSaydam">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/6.png" alt="15.6" width="100%">
+        </div>
+
+        <h2>Arkaplan Özellikleri</h2>
+        <pre id="preh2">Bir etiketin arkaplanındaki CSS'ini detaylandırmak için bu özellikler kullanılır;</pre>
+
+        <h3>Background-Color Özelliği</h3>
+        <pre id="preh3">Çokça kez kullanığımız bu özellik, etiketin arkaplanın rengini değiştirmemizi sağlar.</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">p{
+    background-color: bisque;
+}
+.farkliRenkli{
+    background-color: yellowgreen;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="farkliRenkli">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+
+    &lt;p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus blanditiis illum quibusdam velit saepe iure, modi eius beatae inventore fugiat eligendi optio maxime molestiae animi incidunt ducimus nobis. Voluptatum, perspiciatis.&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/7.png" alt="15.7" width="100%">
+        </div>
+
+        <h3>Background-Image Özelliği</h3>
+        <pre id="preh3"><code>Background-Image</code> özelliği, etiketin arkaplanına bir fotoğraf eklememizi sağlayan özelliktir. <code>url</code> fonksiyonu ile içerisinde belirtilen dosya yolundaki fotoğrafı görüntüler.</pre>
+
+        <pre id="preh3">Örnek yapmadan önce internet üzerinden bir fotoğraf bulalım. Ben bunun için kendi bilgisayarımdaki yerel yapay zeka tarafından oluşturduğum bir <a href="../Bibliography/15 CSS Renkler.html/miku.png">Hatsune Miku fotoğrafını</a> kullanıcağım. Siz dilerseniz istediğiniz fotoğrafı indirip kullanabilirsiniz. Ardından örneğimizi yazalım;</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">.arkaplanMiku{
+    background-image: url(./miku.png);
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="arkaplanMiku">lorem*50&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/8.png" alt="15.8" width="100%">
+        </div>
+
+        <h3>Background-Repeat Özelliği</h3>
+        <pre id="codeh3"><code>Background-Repeat</code> özelliği, etiketin arkaplanındaki fotoğrafın tekrar edip etmiceğini ayarlıyan özelliktir. İki adet değer alır; <code>repeat</code>, tekrar ettirir, <code>no-repeat</code> ise tekrar ettirmez.</pre>
+
+        <pre id="preh3">Örneğimizi geliştirelim;</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">.arkaplanMiku{
+    background-image: url(./miku.png);
+}
+.noRepeat{
+    background-repeat: no-repeat;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="arkaplanMiku">lorem*25&lt;/p>
+
+    &lt;p class="arkaplanMiku noRepeat">lorem*25&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/9.png" alt="15.9" width="100%">
+        </div>
+
+        <h3>Background-Size Özelliği</h3>
+        <pre id="preh3"><code>Background-Size</code> özelliği, arkaplandaki fotoğrafın boyutunu ayalar. Eğer değer olarak <code>cover</code> yazılırsa fotoğrafı etiketin boyutunu göre ayarlar.</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">.arkaplanMiku{
+    background-image: url(./miku.png);
+}
+.autoSize{
+    background-size: cover;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="arkaplanMiku">lorem*25&lt;/p>
+
+    &lt;p class="arkaplanMiku autoSize">lorem*25&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/10.png" alt="15.10" width="100%">
+        </div>
+
+        <h3></h3>
+
+        <h2>Kaynakça</h2>
+        <ul>
+            <li><a href="https://web.dev/learn/css/color">https://web.dev/learn/css/color</a></li>
+            <li><a href="https://techterms.com/img/xl/hsl_1546.png">https://techterms.com/img/xl/hsl_1546.png</a></li>
+            <li><a href="https://www.w3schools.com/colors/colors_currentcolor.asp">https://www.w3schools.com/colors/colors_currentcolor.asp</a></li>
+        </ul>
+    </div>
+
+    <div style="height: 100px;"></div>
+
+    <footer style="position: fixed; left: 0; bottom: 0; width: 100%; background: transparent; text-align: center; padding: 10px 0; z-index: 100;">
+        <div>
+            <a href="./14 CSS Seçiciler.html" style="margin-right: 20px; cursor:pointer;">
+                &larr; Önceki
+            </a>
+            <a href="" style="cursor:pointer;">
+                Sonraki &rarr;
+            </a>
+        </div>
+        <div>
+            <p>&copy; 2026 Data's Book</p>
+        </div>
+
+        <div style="position: absolute; right: 20px; bottom: 20px;">
+            <a href="./1 Web İçindekiler.html" style="text-decoration: none;">
+                İçindekiler
+            </a>
+        </div>
+    </footer>
+</body>
+</html>
+
+<!-- Muhammet Enes nam-ı diğer Data Delete tarafından sevgi ile yapıldı <3 -->
