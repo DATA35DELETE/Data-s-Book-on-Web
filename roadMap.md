@@ -279,9 +279,6 @@
   - **`background-size`**: `cover`, `contain`, `auto`, `px`, `%`. Tanım. Örnek.
   - **`background-position`**: `center`, `top`, `bottom`, `left`, `right`, `%`, `px`. Tanım. Örnek.
   - **`background-attachment`**: `scroll`, `fixed`, `local`. Parallax Efekti. Tanım. Örnek.
-  - **`background-origin`**: `border-box`, `padding-box`, `content-box`. Tanım. Örnek.
-  - **`background-clip`**: `border-box`, `padding-box`, `content-box`, `text`. Tanım. Örnek.
-  - **`background` Kısaltması**: Tüm Özellikleri Tek Satırda. Tanım. Örnek.
   - **Çoklu Arka Plan**: Birden Fazla `background-image`. Katmanlama. Tanım. Örnek.
 - **Gradient'lar**
   - **`linear-gradient()`**: Yön. Renk Durakları. Tanım. Örnek.

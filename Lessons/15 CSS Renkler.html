@@ -373,13 +373,141 @@ p{
             <img src="../Bibliography/15 CSS Renkler.html/10.png" alt="15.10" width="100%">
         </div>
 
-        <h3></h3>
+        <h3>Background-Position</h3>
+        <pre id="preh3"><code>Background-Position</code> özelliği, arkaplandaki fotoğrafın başlanma konumu ayarlar. <code>center</code>, <code>top</code>, <code>bottom</code>, <code>left</code> ve <code>right</code> değerlerini alır.</pre>
+
+        <pre id="preh3">Hadi örneğimizi geliştirelim;</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">.arkaplanMiku{
+    background-image: url(./miku.png);
+}
+.positionCenter{
+    background-position: center;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="arkaplanMiku">lorem*25&lt;/p>
+
+    &lt;p class="arkaplanMiku positionCenter">lorem*25&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/11.png" alt="15.11" width="100%">
+        </div>
+
+        <h3>Background-Attachment</h3>
+        <pre id="codeh3"><code>Background-Attachment></code> özelliği, arkaplandaki fotoğrafı sabitlememizi sağlar. Yani kullanıcı aşağı kaydırsa dahi fotoğraf hareket etmez, olduğu yerde sabit bir şekilde durur.</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">.arkaplanMiku{
+    background-image: url(./miku.png);
+}
+.fixed{
+    background-attachment: fixed;
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="arkaplanMiku">lorem*25&lt;/p>
+
+    &lt;p class="arkaplanMiku fixed">lorem*25&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <h3>Birden Fazla Arkaplan Fotoğrafı</h3>
+        <pre id="preh3">Bunun için <code>background-imgae</code> özelliğine katman sırasına uygun olucak şekilde <code>url()</code> fonksiyonu ile fotoğraflarımızı tanımlayabiliriz.</pre>
+
+        <pre id="codeh3"><span>index.css</span><code class="language-css">.arkaplanMikuVeKarpuz{
+    background-image: url(./karpuz.png) ,url(./miku.png);
+}</code></pre>
+
+        <pre id="codeh3"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="arkaplanMikuVeKarpuz">lorem*25&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh3Img">
+            <img src="../Bibliography/15 CSS Renkler.html/12.png" alt="15.12" width="100%">
+        </div>
+
+        <h2>Gradient'ler</h2>
+        <pre id="preh2">Gradient, kısaca belirli renkler arasında; Linear yani düz, Radial yani çembersel olarak geçişli arkaplanlar oluşturmamazı sağlayan araçtır..</pre>
+
+        <pre id="preh2">Normal şartlarda her bir parametresinin ne işe yaradığını anlatırdım ama aşırı derece kompleks olduğu için sizlere bir site vericeğim. Bu <a href="https://cssgradient.io/">site</a> sayesinde çok kolay bir şekilde Gradient'ler oluşturabilirsiniz. Seçtiğim bir kaç tane Gradient'i örnek olarak verelim;</pre>
+
+        <pre id="codeh2"><span>index.css</span><code class="language-css">/* HEPSİ https://cssgradient.io/ SİTESİNDEN ALINMIŞTIR */
+
+.arkaplanGradient1{
+    background: #01BEF0;
+    background: linear-gradient(195deg, rgba(1, 190, 240, 1) 0%, rgba(225, 0, 255, 1) 100%);
+}
+
+.arkaplanGradient2{
+    background: #01BEF0;
+    background: radial-gradient(circle, rgba(1, 190, 240, 1) 0%, rgba(225, 0, 255, 1) 100%);
+}
+
+.arkaplanGradient3{
+    background: #51f001;
+    background: linear-gradient(330deg, rgba(81, 240, 1, 1) 0%, rgba(118, 117, 155, 0) 45%, rgba(145, 88, 180, 0) 53%, rgba(177, 53, 210, 1) 63%, rgba(225, 0, 255, 1) 100%);
+}
+</code></pre>
+
+        <pre id="codeh2"><span>index.html</span><code class="language-html">&lt;!DOCTYPE html>
+&lt;html lang="tr">
+&lt;head>
+    &lt;meta charset="UTF-8">
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+    &lt;title>Document&lt;/title>
+
+    &lt;link rel="stylesheet" href="index.css">
+&lt;/head>
+&lt;body>
+    &lt;p class="arkaplanGradient1">lorem*10&lt;/p>
+
+    &lt;p class="arkaplanGradient2">lorem*10&lt;/p>
+
+    &lt;p class="arkaplanGradient3">lorem*10&lt;/p>
+&lt;/body>
+&lt;/html></code></pre>
+
+        <div id="divh2Img">
+            <img src="../Bibliography/15 CSS Renkler.html/13.png" alt="15.13" width="100%">
+        </div>
 
         <h2>Kaynakça</h2>
         <ul>
             <li><a href="https://web.dev/learn/css/color">https://web.dev/learn/css/color</a></li>
             <li><a href="https://techterms.com/img/xl/hsl_1546.png">https://techterms.com/img/xl/hsl_1546.png</a></li>
             <li><a href="https://www.w3schools.com/colors/colors_currentcolor.asp">https://www.w3schools.com/colors/colors_currentcolor.asp</a></li>
+            <li><a href="https://w7.pngwing.com/pngs/861/973/png-transparent-whole-charentais-melon-thumbnail.png">https://w7.pngwing.com/pngs/861/973/png-transparent-whole-charentais-melon-thumbnail.png</a></li>
+            <li><a href="https://cssgradient.io/">https://cssgradient.io/</a></li>
         </ul>
     </div>
 
